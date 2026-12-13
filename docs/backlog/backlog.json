@@ -1,0 +1,822 @@
+[
+  {
+    "id": "DMS-001",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [],
+    "references": "APP-001, GEN-006",
+    "title": "Initialiser le dépôt Tauri 2",
+    "scope": "Créer un projet Windows x64 Tauri 2/Rust + React/TS/Vite/pnpm ; scripts de base, lockfiles, gitignore et README de démarrage. Préserver le pack documentaire, ne pas générer les modules futurs.",
+    "acceptance": "Une fenêtre MJ native affiche un écran d'accueil français ; pnpm tauri dev fonctionne sur Windows ; aucun réseau requis à l'exécution ; aucun secret dans Git.",
+    "tests": "Build frontend, cargo check, lancement natif Windows (manuel si indisponible).",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-002",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-001"
+    ],
+    "references": "GEN-006; TDD §25",
+    "title": "CI et qualité du code",
+    "scope": "Configurer formatage/lint/typecheck/Vitest et cargo fmt/clippy/test/check ; workflow GitHub Actions PR/push main avec runner Windows, lockfiles et build natif. Documenter les commandes réellement disponibles.",
+    "acceptance": "Pipeline reproductible ; une erreur de lint/test bloque la CI ; build Windows ne dépend pas d'un service cloud applicatif ; aucun test simulé présenté comme natif.",
+    "tests": "Exécuter chaque commande disponible ; vérifier workflow YAML et build Windows en CI.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-003",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-001",
+      "DMS-002"
+    ],
+    "references": "APP-002–004, GEN-005",
+    "title": "Design system Obsidian et shell MJ",
+    "scope": "Créer tokens CSS, composants réutilisables, navigation et zones de régie conformément aux maquettes ; intégrer polices locales avec licences si disponibles, sinon fallback documenté. Les fonctions absentes sont explicitement indisponibles.",
+    "acceptance": "Palette et disposition fidèles ; panneau et barre audio rétractables ; interface française ; contrôle clavier et focus visible ; aucun bouton factice présenté comme opérationnel.",
+    "tests": "Tests composants, captures 1280×720 et 1920×1080 ; comparaison manuelle au HTML Hi-Fi.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-004",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "S",
+    "depends_on": [
+      "DMS-001"
+    ],
+    "references": "WIN-001–007; SPIKE-001",
+    "title": "Spike fenêtres natives",
+    "scope": "Tester labels gm/player, ouverture, fermeture indépendante, écran secondaire, plein écran et restrictions d'accès des commandes.",
+    "acceptance": "Rapport ADR avec système, versions et commandes ; fermer player conserve gm ; limites de détection écran documentées ; pas de conclusion positive sans essai réel.",
+    "tests": "Windows physique : deux moniteurs, DPI et coordonnées négatives ; refus appel MJ depuis player.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-005",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-004"
+    ],
+    "references": "PRJ-001, GEN-002; SPIKE-002",
+    "title": "Spike IPC et synchronisation",
+    "scope": "Tester commandes Rust, événements ciblés/canaux, snapshot + deltas révisés ; injecter doublons, lacunes et reconnexion ; mesurer le trafic à 30 Hz.",
+    "acceptance": "État converge après lacune ; aucun message privé envoyé à player ; mesures de latence p50/p95 avec protocole et matériel, ou statut non mesuré.",
+    "tests": "Tests de séquence reproductibles, test natif et mesure bout en bout ; rapport et décision ADR.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-006",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-001"
+    ],
+    "references": "MAP-009, FOG-002–013; SPIKE-003",
+    "title": "Spike Canvas et grandes cartes",
+    "scope": "Tester masque indépendant, traits continus, reveal/hide, reconstruction et annulation ; comparer surface unique et tuilage si nécessaire sur 8192².",
+    "acceptance": "Carte originale intacte ; zone non révélée opaque ; rapport temps de rendu/mémoire et précision ; stratégie retenue argumentée.",
+    "tests": "Fixtures synthétiques et assertions de pixels ; profilage 1K/4K/8K sur matériel identifié.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-007",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-001"
+    ],
+    "references": "AUD-002–005, AUD-009–011; SPIKE-004",
+    "title": "Spike audio WebView2",
+    "scope": "Tester lecture locale MP3/WAV/OGG, seek, loop, gain, crossfade, pistes longues, sortie audio unique ; tester contraintes autoplay et URI locales.",
+    "acceptance": "Rapport par codec et mode ; deux ambiances + musique + effet jouables simultanément si supportés ; décision Web Audio ou fallback documentée.",
+    "tests": "Tests fichiers audio synthétiques autorisés ; écoute et test WebView2 Windows, pas seulement Chromium.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-008",
+    "milestone": "M0",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-005",
+      "DMS-006"
+    ],
+    "references": "REV-005–008, REV-014, REV-028; SPIKE-005",
+    "title": "Spike révélations animées",
+    "scope": "Tester overlay HTML en screen space, animation jeté sur table, dix images, transforms, interruption immédiate par écran noir.",
+    "acceptance": "Rendu cartographique indépendant ; pas de rejeu sur snapshot ; résultats de perf et limites documentés ; aucune promesse de FPS sans mesures.",
+    "tests": "Test navigateur avec événements dupliqués ; test Windows deux fenêtres ; capture et rapport.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-009",
+    "milestone": "M0",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-001"
+    ],
+    "references": "SAV-001–008; SPIKE-006",
+    "title": "Spike SQLite et restauration",
+    "scope": "Exécuter la migration DDD dans SQLx ; tester FK, WAL, transactions, rollback, snapshot cohérent VACUUM INTO/API backup, arrêt inattendu et reprise.",
+    "acceptance": "Rapport versions SQLite/SQLx et 29 tests de référence ; aucun changement silencieux du SQL ; restauration cohérente démontrée ou blocage déclaré.",
+    "tests": "python validate_schema.py dans docs/data ; tests Rust sur base temporaire, scénario crash/rollback et sauvegarde.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-010",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-002",
+      "DMS-009"
+    ],
+    "references": "SAV-001–003, CFG-006; DDD §2–5",
+    "title": "Infrastructure SQLite et migrations",
+    "scope": "Intégrer migration 0001 validée dans src-tauri/migrations, config FK par connexion, WAL/busy timeout, repositories et dossier applicatif ; erreurs structurées et migrations contrôlées.",
+    "acceptance": "44 tables métier ; FK actives sur chaque connexion ; migrations reproductibles ; fichiers utilisateur hors installation ; aucun accès SQL frontend.",
+    "tests": "29 tests DDD + intégration SQLx, migration depuis base vide, échec contrôlé, isolation.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-011",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-005",
+      "DMS-010"
+    ],
+    "references": "PRJ-008, GEN-002, GEN-008; TDD §7,20",
+    "title": "Contrats IPC et autorité Rust",
+    "scope": "Définir DTO publics et privés, erreurs typées, validation UUID et contexte, mécanisme de commandes/événements ; génération types ou alternative contrôlée ; ACL Tauri et vérification label côté Rust.",
+    "acceptance": "Player ne peut invoquer mutations MJ ; DTO publics en liste blanche ; pas de diffusion globale de secrets ; contrats vérifiés en CI.",
+    "tests": "Tests refus appels, valeurs non finies, contexte invalide, sérialisation sans champs secrets.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-012",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-003",
+      "DMS-010",
+      "DMS-011"
+    ],
+    "references": "CAM-001–003, CAM-005–006",
+    "title": "Campagnes et tableau de bord",
+    "scope": "CRUD/archivage des campagnes, sélection, affichage recent ; référentiel personnalisé par défaut, confirmation destructive ; duplication complète reportée.",
+    "acceptance": "Deux campagnes restent isolées ; création minimale nom ; sélection n'affecte pas une projection active sans confirmation ; suppression ne détruit pas les assets partagés.",
+    "tests": "Intégration FK et CRUD, UI dashboard, archivage et erreurs.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-013",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-012"
+    ],
+    "references": "SES-001–006, APP-001, SAV-003",
+    "title": "Sessions et cycle de vie",
+    "scope": "Créer/lister/modifier/lancer/suspendre/reprendre/clôturer ; une seule running, état session initialisé transactionnellement ; reprise privée.",
+    "acceptance": "Transitions invalides rejetées ; démarrage sans audio ni diffusion ; état conservé ; réouverture terminée sur confirmation.",
+    "tests": "Tests Rust machine d'état et index unique ; UI reprise ; rollback.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-014",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "L",
+    "depends_on": [
+      "DMS-010",
+      "DMS-011",
+      "DMS-003"
+    ],
+    "references": "AST-001–003, AST-006–008",
+    "title": "Import et accès aux ressources locales",
+    "scope": "Import par dialogue/glisser-déposer ; vérifier formats, SHA-256, copie temporaire puis déplacement, enregistrer fichiers/refs, aperçu et choix minimal ; URI sûres ; gérer ressources manquantes.",
+    "acceptance": "Image/audio valide lisible après suppression original ; doublons physiques évités ; import mixte continue ; chemins arbitraires refusés ; suppression référencée bloquée.",
+    "tests": "Fixtures PNG/JPG/WebP/audio et fichier invalide ; intégration fichiers + DB, traversal, rollback, erreur lecture.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-015",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-004",
+      "DMS-011",
+      "DMS-003"
+    ],
+    "references": "WIN-001–007",
+    "title": "Gestionnaire natif de fenêtres",
+    "scope": "Implémenter ouverture/fermeture indépendante, sélection écran, plein écran, détection changement configuration selon spike ; permissions différenciées.",
+    "acceptance": "Ouverture noire ; fermeture player sans arrêter gm ; déconnexion masque/ferme et nécessite validation ; limites Windows documentées.",
+    "tests": "Tests desktop Windows avec deux écrans et DPI ; tests labels et simulation disparition.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-016",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-013",
+      "DMS-015"
+    ],
+    "references": "PRJ-001–004, PRJ-006–009",
+    "title": "Machine d'état de projection",
+    "scope": "Construire WorkspaceState, LiveState, PublishedState et blackout prioritaire ; états attente/live/gelé/masqué ; aperçu et commandes de reprise.",
+    "acceptance": "Preview sans effet public ; gel conserve dernière image ; blackout couvre tout, restauration volontaire ; données privées exclues ; échec ressource neutre.",
+    "tests": "Tests Rust transitions combinées gel/noir, ancienne session, projection privée ; UI états.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-017",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-016",
+      "DMS-005",
+      "DMS-011"
+    ],
+    "references": "PRJ-005, WIN-006; TDD §8",
+    "title": "Synchronisation fiable des fenêtres",
+    "scope": "Implémenter snapshot, streamId et révision, tampon initial, deltas ciblés et resync ; contrôle d'accès et canal sécurité prioritaire ; déduplication effets.",
+    "acceptance": "Réouverture restaure état autorisé sans effets ; événement ancien ignoré, trou resync ; aucune fuite ; écran noir pas bloqué par opérations longues.",
+    "tests": "Tests déterministes doublons/lacunes/course initialisation ; E2E desktop, latence réelle si matériel disponible.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-018",
+    "milestone": "M1",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-014",
+      "DMS-017"
+    ],
+    "references": "SCN-001, SCN-003–004, SCN-007, PRJ-003–005",
+    "title": "Diffusion directe d'images et scènes minimales",
+    "scope": "Créer scène simple depuis asset, préparer/aperçu, diffuser illustration/portrait/document ou carte de base ; scène Live identifiée ; référence persistée.",
+    "acceptance": "Image A reste publique pendant préparation B ; diffusion volontaire B ; aucun audio/rencontre/révélation auto ; état récupérable.",
+    "tests": "E2E A/B, ressource manquante, fermeture player, reprise privée.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-019",
+    "milestone": "M2",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-018",
+      "DMS-006"
+    ],
+    "references": "MAP-001–002, MAP-009",
+    "title": "Renderer cartographique partagé",
+    "scope": "Implémenter MapRenderer React Konva et espace Map Space ; carte de référence et instance session ; calques privés/publics distincts, cache et chargement local.",
+    "acceptance": "Images conservent proportions ; deux instances distinctes même asset ; player ne reçoit pas calques privés ; erreurs fail closed.",
+    "tests": "Tests géométrie, rendu et fixtures 1K/4K/8K ; inspection DTO.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-020",
+    "milestone": "M2",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-019"
+    ],
+    "references": "MAP-003–005, PRJ-005",
+    "title": "Caméras indépendantes",
+    "scope": "Pan, zoom pointeur, ajuster, rotation selon FDD ; envoyer caméra, suivi volontaire, contrôles et sauvegarde des positions.",
+    "acceptance": "Zoom MJ ne change pas player sans suivi ; synchro explicite fonctionne ; conversions réversibles ; redimensionnement préserve état.",
+    "tests": "Tests conversions, E2E pan/zoom et mode suivi, DPI/résolutions.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-021",
+    "milestone": "M2",
+    "priority": "P0",
+    "size": "L",
+    "depends_on": [
+      "DMS-019",
+      "DMS-020",
+      "DMS-006"
+    ],
+    "references": "FOG-001–005, FOG-010–013",
+    "title": "Brouillard au pinceau",
+    "scope": "Masque indépendant opaque public, réglage semi-transparent MJ, reveal/hide traits continus et validation Rust ; opérations par instance ; IPC regroupé et commit logique.",
+    "acceptance": "Pinceau rapide sans trous ; brouillard public jamais translucide ; autre scène inchangée ; erreur masque public fermé ; sauvegarde au relâchement.",
+    "tests": "Assertions pixels, traits limites, interruption, deux instances, IPC et relecture persistante.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-022",
+    "milestone": "M2",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-021"
+    ],
+    "references": "FOG-006–009, FOG-012–013",
+    "title": "Formes et historique du brouillard",
+    "scope": "Rectangle/polygone, tout révéler/masquer avec confirmation Live, undo/redo curseur ; nouvelle opération tronque redo ; cache reconstructible.",
+    "acceptance": "Polygone précis ; Échap annule ; annulation par trait ; historique identique après réouverture ; aucune fuite en cas d'erreur.",
+    "tests": "Tests replay, branche redo, géométrie, confirmation, redémarrage.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-023",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "L",
+    "depends_on": [
+      "DMS-007",
+      "DMS-014",
+      "DMS-003"
+    ],
+    "references": "AUD-001–005, AUD-009–012",
+    "title": "Moteur audio unique",
+    "scope": "Implémenter service racine MJ, AudioContext, sources longues streaming et buffers courts, gains piste/canal/master, boucle, pause/seek, fondu et crossfade ; gérer autoplay et erreur codec.",
+    "acceptance": "Au moins musique + ambiance + environnement simultanés ; aucun son côté player ; navigation n'interrompt pas lecture ; gain séparé ; aucune reprise automatique.",
+    "tests": "Tests graphe avec adaptateur, fixtures audio, validation auditive WebView2 et erreurs ressources.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-024",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-023"
+    ],
+    "references": "AUD-001, AUD-003–005, AUD-010–012, APP-003",
+    "title": "Jukebox permanent",
+    "scope": "Panneau inférieur régie et studio audio de base, choix asset, play/pause/stop, volume, boucle, coupure globale distincte du stop ; état de lecture visible.",
+    "acceptance": "Contrôles accessibles sur carte et combat ; mute restaure les gains ; volumes mémorisés ; aucune simulation à la place du son réel.",
+    "tests": "Tests UI et moteur, navigation, fermeture player, reprise et volume.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-025",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "S",
+    "depends_on": [
+      "DMS-013",
+      "DMS-003"
+    ],
+    "references": "JRN-001–006, APP-003",
+    "title": "Notes privées et journal simple",
+    "scope": "Éditeur texte de notes contextuelles session/scène, historique basique, autosave différé et état d'écriture.",
+    "acceptance": "Saisie sans quitter carte ; reprise texte sauvegardé ; erreurs visibles ; notes absentes de l'état public.",
+    "tests": "Tests CRUD, debounce, flush à fermeture, projection sans notes.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-026",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-013",
+      "DMS-011",
+      "DMS-003"
+    ],
+    "references": "CMB-001–009, CMB-022–024",
+    "title": "Combat : initiative et tours manuels",
+    "scope": "Créer combat/participants ad hoc ; saisie numérique y compris négative, tri volontaire, drag ordre manuel, égalités MJ, round et actif modifiables ; suspendre/terminer.",
+    "acceptance": "Aucun jet aléatoire ; ordre stocké distinct de l'initiative ; actif conservé après reorder ; tour précédent ne restaure pas les actions ; retrait actif déterministe ou choix MJ.",
+    "tests": "Tests ordre, égalités, insertion/suppression, passage round, reprise, UI drag.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-027",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-026"
+    ],
+    "references": "CMB-010–013, CMB-023–024",
+    "title": "Combat : PV, soins et historique",
+    "scope": "Saisie PV/maximum/temp, opérations arithmétiques simples, annulation ciblée, marqueurs zéro PV sans mort auto, valeurs maison.",
+    "acceptance": "Modifications indépendantes par participant ; zéro ne supprime pas ; PV négatifs/supérieurs autorisés ; aucun calcul d'attaque ou résistance imposé.",
+    "tests": "Tests arithmétique, rollback, undo, valeurs limites, indépendance et restauration.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-028",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "L",
+    "depends_on": [
+      "DMS-022",
+      "DMS-024",
+      "DMS-025",
+      "DMS-027",
+      "DMS-010"
+    ],
+    "references": "SAV-001–008, SES-004–006, WIN-006",
+    "title": "Sauvegarde et reprise robuste",
+    "scope": "Persistance transactions critiques, indicateurs, flush, backups SQLite cohérents + manifeste et assets nécessaires, rétention, reprise privée après crash ; prévoir restauration explicite.",
+    "acceptance": "État carte/brouillard/combat/notes restauré ; aucun son/animation/diffusion automatique ; erreur disque signalée ; sauvegarde restaurable et ressources présentes.",
+    "tests": "Tests crash, disque plein simulé, rollback, snapshot WAL, vérification hash et restauration dans dossier isolé.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-029",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-017",
+      "DMS-024",
+      "DMS-028"
+    ],
+    "references": "CFG-001–007, PRJ-007, GEN-005",
+    "title": "Paramètres et commandes d'urgence",
+    "scope": "Paramètres écran, audio, brouillard, disposition, animations réduites ; raccourcis essentiels contextuels ; écran noir et mute accessibles ; reset sans supprimer données.",
+    "acceptance": "Raccourcis ne s'activent pas dans champs texte sauf sécurité définie ; noir immédiat ; préférences persistantes ; reset non destructif.",
+    "tests": "Tests clavier, focus, blackout pendant tâches, sauvegarde préférences, test natif.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-030",
+    "milestone": "M3",
+    "priority": "P0",
+    "size": "M",
+    "depends_on": [
+      "DMS-002",
+      "DMS-018",
+      "DMS-022",
+      "DMS-024",
+      "DMS-025",
+      "DMS-027",
+      "DMS-028",
+      "DMS-029"
+    ],
+    "references": "REC-001–014, REC-017–025, REC-040–044 applicables P0",
+    "title": "Jalon de secours : V0.1-alpha jouable",
+    "scope": "Assembler parcours P0, données démo licites, guide installation/test, build Windows alpha ; tester partie courte hors ligne et deux écrans. Marquer explicitement fonctionnalités P1 manquantes.",
+    "acceptance": "Carte, fog, audio, initiative/PV, notes et reprise utilisables ; aucune fuite connue ; incidents bloquants résolus ou gate non validé ; build installé si Windows disponible.",
+    "tests": "Recette P0 adaptée sans tokens/révélations/conditions P1 ; test Windows physique par Nathan ; rapport signé humainement avant validation.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-031",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-014",
+      "DMS-003"
+    ],
+    "references": "AST-004–007, APP-005",
+    "title": "Bibliothèque organisée et recherche",
+    "scope": "Dossiers/tags/catégories, favoris, miniatures, recherche, dépendances de suppression, filtre type ; réutilisation même fichier.",
+    "acceptance": "Recherche locale et aperçu privé ; dossiers sans cycles ; ressource utilisée protégée ; miniatures reconstructibles.",
+    "tests": "Tests CRUD, cycles, recherche, dépendances, UI bibliothèque.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-032",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-018",
+      "DMS-031",
+      "DMS-013"
+    ],
+    "references": "SCN-001–008, APP-004",
+    "title": "Studio de préparation des scènes",
+    "scope": "Modèles de scènes, ordre drag, duplication indépendante, notes, choix image, configurations caméra/fog, instances session, preview/live distincts ; hooks pour presets/encounters/reveals à connecter dans leurs tickets.",
+    "acceptance": "Changer préparation n'affecte pas live ; dupliquer fog/config sans modifier original ; changement préserve ancien état et avertit combat actif ; aucune association diffusée automatiquement.",
+    "tests": "Tests modèle/instance, ordre, changements et duplication, E2E préparation.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-033",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-020"
+    ],
+    "references": "MAP-006–008",
+    "title": "Grille, calibration et mesure",
+    "scope": "Grille carrée configurable, origine/décalage, taille/échelle, visibilité, mesure entre deux points ; snap disponible pour tokens.",
+    "acceptance": "Grille intégrée peut être masquée ; mesure correcte après zoom/rotation ; carte non calibrée utilisable ; aucune règle de déplacement imposée.",
+    "tests": "Tests conversions, calibration, rendu public et UI mesure.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-034",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-032",
+      "DMS-033",
+      "DMS-022"
+    ],
+    "references": "TKN-001–009, PRJ-008",
+    "title": "Tokens et annotations privées",
+    "scope": "CRUD tokens depuis asset/formes, placement, snap, rotation, taille, sélection, visibilité et marqueurs ; notes/annotations privées, association préparée ; persistance et deltas.",
+    "acceptance": "Ennemi privé exclu DTO ; token public sous fog ; déplacer librement, retirer sans supprimer fiche ; annotations privées jamais diffusées.",
+    "tests": "Tests visibilité, drag/resize, duplication, FK, brouillard et reprise.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-035",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-012",
+      "DMS-031",
+      "DMS-027"
+    ],
+    "references": "CHR-001, CHR-005–007, BST-001–003, BST-005–007",
+    "title": "Fiches PJ et bestiaire personnalisé",
+    "scope": "CRUD fiches simplifiées, portrait, CA/PV/vitesse/niveau/notes et traits/actions textuels pour consultation ; variantes indépendantes, recherche et panneau rapide ; aucun contenu SRD non autorisé.",
+    "acceptance": "Créer et consulter une fiche sans changer live ; copier variante sans altérer source ; ajout en combat copie valeurs ; report PV PJ explicite.",
+    "tests": "Tests CRUD, variante, copie snapshot, recherche et confidentialité.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-036",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-032",
+      "DMS-034",
+      "DMS-035",
+      "DMS-026"
+    ],
+    "references": "ENC-001–008, CMB-019",
+    "title": "Rencontres préparées et improvisées",
+    "scope": "Modèles de rencontres, quantité, tokens prépositionnés, notes/ambiance ; activation crée instances indépendantes, choix placement ; accès fiche et lien scène.",
+    "acceptance": "Trois gobelins distincts ; aucun jet d'initiative ; token ennemi privé ; réutilisation crée nouveau combat ; combat actif protégé.",
+    "tests": "Tests modèle/instance, FK, activation transactionnelle, UI, indépendance PV.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-037",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-035",
+      "DMS-027",
+      "DMS-034"
+    ],
+    "references": "CMB-014–017, TKN-009",
+    "title": "Conditions et concentration",
+    "scope": "États personnalisés, durée en rounds, marqueurs, expiration indicative, une concentration active par participant et rappel simple sur dégâts ; DD avancé reporté V0.2.",
+    "acceptance": "MJ ajoute/retire/modifie ; rappel n'interrompt jamais concentration ; pas de jet automatique ; visibilité contrôlée.",
+    "tests": "Tests unicité, expiration, rappel, zéro PV et sérialisation ; UI.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-038",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-036",
+      "DMS-037",
+      "DMS-017"
+    ],
+    "references": "CMB-020–021, PRJ-005, PRJ-008",
+    "title": "Affichage public du combat",
+    "scope": "Overlay optionnel ordre/round/actif et conditions autorisées ; exclure ennemis cachés, initiatives/PV exacts privés ; gérer actif invisible sans indice révélateur.",
+    "acceptance": "Aucun nom/portrait/ordre secret envoyé ; options publiques explicites ; aucun changement de tour dû à affichage ; overlay sous révélations.",
+    "tests": "Tests DTO, snapshots/deltas, acteur caché, E2E public et noir.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-039",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-023",
+      "DMS-031",
+      "DMS-032"
+    ],
+    "references": "AUD-006–008, AUD-012",
+    "title": "Playlists et presets d'ambiance",
+    "scope": "CRUD playlists, modes lecture, presets multi-pistes, liaison scène ; conserver ou appliquer sur action volontaire ; éviter double source.",
+    "acceptance": "Playlist et preset persistants ; navigation stable ; changement scène sans audio automatique ; preset idempotent selon stratégie.",
+    "tests": "Tests séquence/boucle/aléatoire audio (pas de jeu), volumes, preset, intégration scène.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-040",
+    "milestone": "M4",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-023",
+      "DMS-031",
+      "DMS-024"
+    ],
+    "references": "SFX-001–006",
+    "title": "Soundboard",
+    "scope": "Boutons configurables, catégories, favoris, volume, raccourcis, overlap/restart/ignore et arrêt individuel/collectif ; panneau rapide régie.",
+    "acceptance": "Effets simultanés sans couper musique ; stratégie de répétition respectée ; ressources libérées ; aucune double lecture player.",
+    "tests": "Tests sources et stratégies, arrêt, UI, validation auditive Windows.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-041",
+    "milestone": "M5",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-031",
+      "DMS-032",
+      "DMS-008"
+    ],
+    "references": "REV-001–004, REV-029, REV-027",
+    "title": "Studio des révélations : préparation",
+    "scope": "CRUD définitions et sélection image seule, nom/titre public et notes privées, style brut/ombre/cadre, animation, effet audio optionnel ; import rapide ; association scène.",
+    "acceptance": "Une image seule suffit ; PNG transparent conservé ; aucune diffusion à la sélection ; aucune donnée privée dans DTO ; préparation accessible en régie.",
+    "tests": "Tests CRUD, import rapide, aperçu, confidentialité, UI maquette.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-042",
+    "milestone": "M5",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-041",
+      "DMS-017",
+      "DMS-019",
+      "DMS-028"
+    ],
+    "references": "REV-005–008, REV-014, REV-027–028, REV-033",
+    "title": "Moteur de révélation et animation",
+    "scope": "Instances persistantes, overlay HTML screen space, jeté 800 ms par défaut + instantané, événements dédupliqués, état final restaurable, noir/gel prioritaires.",
+    "acceptance": "Nouvelles images n'effacent pas précédentes ; carte/fog indépendants ; dix images cible ; gel bloque publication ; snapshot ne rejoue pas ; écran noir masque animation.",
+    "tests": "Tests reducer, événement doublon/ancien, assertions DOM, test 10 images et deux fenêtres.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-043",
+    "milestone": "M5",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-042"
+    ],
+    "references": "REV-009–014, REV-025",
+    "title": "Disposition et transformations des découvertes",
+    "scope": "Placement initial/espace libre puis éventail, drag/resize/rotation depuis aperçu MJ, z-index, coordonnées normalisées, rapport d'aspect conservé ; persistance fin geste.",
+    "acceptance": "Image manuelle jamais repositionnée arbitrairement ; zoom carte indépendant ; plusieurs instances même asset ; changement résolution garde disposition accessible.",
+    "tests": "Tests géométrie/placement, drag/resize, superposition, changement DPI/résolution, reprise.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-044",
+    "milestone": "M5",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-042",
+      "DMS-040"
+    ],
+    "references": "REV-015–018, REV-031, REV-030",
+    "title": "Groupes, titres et sons",
+    "scope": "Créer groupes, révéler sélection ou tout, séquence 250 ms, titres 3 s configurables, son groupe une fois par défaut ; annuler séquence si noir/gel.",
+    "acceptance": "Aucune récompense auto ; pas de rafale après gel ; un son groupe, musique continue ; titre indépendant des images ; groupe partiel n'expose pas le reste.",
+    "tests": "Tests horloge simulée, interruption, déduplication audio, E2E coffre.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-045",
+    "milestone": "M5",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-043",
+      "DMS-044",
+      "DMS-032"
+    ],
+    "references": "REV-019–026, REV-032, REV-030",
+    "title": "Cycle de vie et historique des révélations",
+    "scope": "Retrait individuel/global, masquage/restauration sans replay, pin inter-scènes, durée optionnelle, historique et rediffusion volontaire ; intégrer backups et reprise.",
+    "acceptance": "Retirer ne supprime pas découverte ; épinglés survivent changement scène ; gel suspend durée ; reprise privée sans effets ; historique permet comparer trois indices.",
+    "tests": "Tests état/expiration, changement scène, rollback, sauvegarde et scénario glyphes.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-046",
+    "milestone": "M6",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-003",
+      "DMS-032",
+      "DMS-034",
+      "DMS-038",
+      "DMS-039",
+      "DMS-040",
+      "DMS-045"
+    ],
+    "references": "APP-003–007, CFG-001, GEN-005; DA Obsidian",
+    "title": "Fidélité graphique et accessibilité",
+    "scope": "Comparer neuf vues Hi-Fi, densité, panels, preview, composants, clavier/focus, tailles texte et états diffusion ; polices locales licites ; optimisations d'usage régie.",
+    "acceptance": "Aucune régression majeure layout ; contrôles lisibles à 1280×720/1920×1080 ; plein écran public sans chrome ; réduction animation respectée.",
+    "tests": "Captures déterministes, tests clavier et contrastes, revue humaine Nathan.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-047",
+    "milestone": "M6",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-030",
+      "DMS-046",
+      "DMS-045"
+    ],
+    "references": "REC-001–045 applicables V0.1; VAL-001–044",
+    "title": "Recette complète, stabilité et performance",
+    "scope": "Exécuter recette P0/P1 et tests de défaillance : six heures, 8K, dix reveals, audio multicanal, IPC p95, multi-écrans, restauration ; vérifier droits player et migration finale.",
+    "acceptance": "Rapport par critère PASS/FAIL/BLOCKED avec matériel ; zéro incident bloquant, aucune fuite connue ; objectifs non atteints documentés et corrigés ou dérogation Nathan.",
+    "tests": "CI complète, test Windows réel, simulation one-shot, mémoire et latence mesurées, restauration.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-048",
+    "milestone": "M6",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-047",
+      "DMS-002"
+    ],
+    "references": "TDD §26,33; SAV-006, GEN-006",
+    "title": "Release Windows V0.1.0",
+    "scope": "Créer installateur NSIS x64, prérequis WebView2 hors ligne, notes release, licences, checksums, procédure mise à jour et sauvegarde ; tag seulement après validation humaine.",
+    "acceptance": "Installation propre hors ligne testée ; lancement et reprise réussis ; données préservées à mise à jour ; aucune publication automatique sans accord.",
+    "tests": "Build Windows, install/uninstall/update en VM ou PC, test offline, hash et smoke final.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-049",
+    "milestone": "OPTION",
+    "priority": "P2",
+    "size": "M",
+    "depends_on": [
+      "DMS-035",
+      "DMS-010"
+    ],
+    "references": "RUL-001–007, BST-004",
+    "title": "Compendium SRD initial",
+    "scope": "Après choix 2014/2024 par Nathan, importer un lot légalement réutilisable avec licence/attribution, versions et validation ; mode custom reste disponible.",
+    "acceptance": "Aucune entrée sans provenance ; variantes préservées ; référentiels non mélangés ; pas de contenu protégé hors licence.",
+    "tests": "Tests import, doublons, version, provenance, recherche et mise à jour.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-050",
+    "milestone": "OPTION",
+    "priority": "P2",
+    "size": "M",
+    "depends_on": [
+      "DMS-046",
+      "DMS-045"
+    ],
+    "references": "CFG-005, REV-007; SCN-002",
+    "title": "Confort et transitions complémentaires",
+    "scope": "Personnaliser raccourcis, presets visuels, animations alternatives simples et transitions, selon priorités et sans bloquer V0.1.",
+    "acceptance": "Raccourcis conflits signalés ; réduction animations respectée ; blackout prioritaire ; pas de régression reveal ni carte.",
+    "tests": "Tests clavier, animations, projection, revue visuelle.",
+    "status": "TODO"
+  }
+]

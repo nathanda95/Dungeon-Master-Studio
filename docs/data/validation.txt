@@ -1,0 +1,31 @@
+PASS 01 Migration et intégrité initiale
+PASS 02 Clés étrangères activées
+PASS 03 Déduplication physique des images
+PASS 04 Hash dupliqué
+PASS 05 Carte de campagne A interdite en B
+PASS 06 Scène de session s1 interdite dans état s2
+PASS 07 Deux sessions running
+PASS 08 Deux combats actifs dans la session
+PASS 09 Suppression d’une image référencée
+PASS 10 JSON invalide
+PASS 11 JSON de mauvais type
+PASS 12 Position de tour dupliquée
+PASS 13 PV indépendants par instance
+PASS 14 Fiche bestiaire intacte
+PASS 15 Initiative négative et PV maison autorisés
+PASS 16 Ordre manuel distinct de l’initiative
+PASS 17 Combattant actif stable au réordonnancement
+PASS 18 Combat running sans participant actif
+PASS 19 Participant actif appartenant à un autre combat
+PASS 20 Brouillards distincts sur même carte
+PASS 21 Séquence de brouillard dupliquée
+PASS 22 Pinceau sans rayon
+PASS 23 Retrait individuel sans perte d’historique
+PASS 24 Révélation hors repère normalisé
+PASS 25 Suppression physique d’une découverte référencée
+PASS 26 Deux concentrations simultanées pour un participant
+PASS 27 Intégrité finale
+PASS 28 Aucune FK orpheline
+PASS 29 Instantané SQLite restaurable
+
+29/29 tests réussis — SQLite 3.46.1
