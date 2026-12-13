@@ -2,12 +2,42 @@
 
 Régie desktop de jeu de rôle en présentiel. Deux fenêtres, dés physiques, carte et brouillard, jukebox, initiative manuelle et révélations narratives. Direction artistique Obsidian.
 
-Ce dépôt contient initialement **la documentation de développement**, pas une application compilable. DMS-001 crée le socle. Le dossier `docs/data/` contient le schéma SQLite de référence testé indépendamment ; DMS-010 l’intègre à SQLx après le spike DMS-009.
+Le socle DMS-001 ouvre un écran d’accueil français dans une fenêtre MJ. Le dossier `docs/data/` contient le schéma SQLite de référence testé indépendamment. Son intégration à SQLx est prévue dans DMS-010 après le spike DMS-009.
 
-## Démarrer
-1. Lire [AGENTS.md](AGENTS.md), la [baseline](docs/reference/BASELINE.md), le [backlog](docs/backlog/BACKLOG.md) et les [références graphiques](docs/design/OBSIDIAN.md).
-2. Ouvrir le dossier du dépôt dans Codex, puis utiliser le [prompt DMS-001](docs/backlog/prompts/DMS-001.md).
-3. Exécuter les vérifications proposées et valider le ticket avant de passer au suivant. Les tests Windows physiques sont à réaliser sur le poste cible.
+## Démarrer sous Windows x64
+
+Utiliser PowerShell et une copie de travail sur le système de fichiers Windows, par exemple `C:\dev\Dungeon-Master-Studio`. Si les changements sont encore dans WSL, copier les sources et les deux lockfiles vers Windows, en excluant les répertoires générés `node_modules`, `dist`, `src-tauri/target` et `src-tauri/gen`.
+
+Installer Node.js 22 (22.12 minimum) ou 24, Rust via rustup, les Build Tools Visual Studio avec la charge **Développement Desktop en C++** (MSVC x64 et SDK Windows), et Microsoft Edge WebView2 Runtime. Les composants Rust et leurs versions sont définis dans `rust-toolchain.toml`. [Prérequis Windows de Tauri](https://v2.tauri.app/start/prerequisites/#windows)
+
+Depuis la racine du projet, dans une nouvelle session PowerShell.
+
+```powershell
+npm install --global pnpm@10.34.10
+rustup toolchain install 1.100.1-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy
+rustup override set 1.100.1-x86_64-pc-windows-msvc
+pnpm install --frozen-lockfile
+pnpm tauri dev
+```
+
+Vérifier qu'une seule fenêtre native intitulée **Dungeon Master Studio — Accueil MJ** s'ouvre et affiche **Bienvenue, maître du jeu**. Fermer puis relancer l'application pour vérifier que l'accueil s'affiche de nouveau.
+
+## Vérifications et recette hors ligne
+
+```powershell
+pnpm typecheck
+pnpm test
+pnpm build
+cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+cargo check --locked --manifest-path src-tauri/Cargo.toml
+cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+pnpm tauri build --no-bundle -- --locked
+```
+
+L'installation initiale des dépendances peut utiliser Internet. Après la compilation, fermer le serveur de développement et couper Internet. Lancer `.\src-tauri\target\release\dungeon-master-studio.exe` et vérifier que le même accueil s'affiche. Cette recette suppose WebView2 déjà installé. En développement, Vite écoute uniquement sur `127.0.0.1:1420`. L'exécutable de production embarque les fichiers compilés.
+
+Pour les règles de contribution, lire [AGENTS.md](AGENTS.md), la [baseline](docs/reference/BASELINE.md), le [backlog](docs/backlog/BACKLOG.md) et les [références graphiques](docs/design/OBSIDIAN.md).
 
 ## Références
 - [DDD V1.0](docs/data/DMS_DDD_V1.0.md) et [migration de référence](docs/data/0001_initial.sql).

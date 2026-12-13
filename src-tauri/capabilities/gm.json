@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "gm",
+  "description": "Accueil local du maître du jeu, sans permission IPC.",
+  "windows": ["gm"],
+  "permissions": []
+}

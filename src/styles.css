@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #111318;
+  color: #e7dfc9;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid #343b47;
+  background: #171a21;
+}
+
+.wordmark,
+.welcome h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.wordmark {
+  font-size: 1.25rem;
+}
+
+.window-role {
+  color: #c5a46d;
+}
+
+.workspace {
+  padding: clamp(24px, 6vw, 88px) clamp(20px, 4vw, 56px);
+}
+
+.welcome {
+  max-width: 54rem;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #343b47;
+  border-top: 2px solid #c5a46d;
+  border-radius: 8px;
+  background: #1c2028;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.welcome p {
+  margin: 12px 0 0;
+  color: #aeb5c0;
+  line-height: 1.6;
+}
