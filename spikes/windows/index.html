@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DMS-004 — Banc d’essai MJ</title>
+    <link rel="stylesheet" href="./gm.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Banc d’essai des fenêtres natives</h1>
+      <p>Choisissez l’écran cible. La fenêtre joueurs s’ouvre en noir.</p>
+      <label for="screen">Écran cible</label>
+      <select id="screen"></select>
+      <div class="controls">
+        <button id="refresh" type="button">Actualiser</button>
+        <button id="open" type="button" disabled>Ouvrir joueurs</button>
+        <button id="fullscreen" type="button" disabled>Plein écran</button>
+        <button id="windowed" type="button" disabled>Mode fenêtré</button>
+        <button id="close" type="button" disabled>Fermer joueurs</button>
+        <button id="probe" type="button">Tester la commande MJ</button>
+      </div>
+      <p id="message" role="status"></p>
+      <h2>Mesures natives</h2>
+      <pre id="measurements"></pre>
+    </main>
+    <script type="module" src="./gm.ts"></script>
+  </body>
+</html>

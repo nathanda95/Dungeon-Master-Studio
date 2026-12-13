@@ -1,0 +1,35 @@
+{
+  "identifier": "com.nathanda95.dungeon-master-studio.window-spike",
+  "build": {
+    "beforeDevCommand": "pnpm exec vite spikes/windows",
+    "beforeBuildCommand": "pnpm exec vite build spikes/windows",
+    "frontendDist": "../spikes/windows/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "gm",
+        "title": "DMS-004 — Banc d’essai MJ",
+        "width": 840,
+        "height": 680,
+        "theme": "Dark"
+      }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "window-spike-gm",
+          "windows": ["gm"],
+          "permissions": ["window-spike-gm"]
+        },
+        {
+          "identifier": "window-spike-player",
+          "windows": ["player"],
+          "permissions": ["window-spike-player"]
+        }
+      ],
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
+      "devCsp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  }
+}

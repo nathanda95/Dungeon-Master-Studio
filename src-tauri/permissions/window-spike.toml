@@ -1,0 +1,15 @@
+[[permission]]
+identifier = "window-spike-gm"
+description = "Commandes MJ du banc d’essai natif."
+commands.allow = [
+  "spike_status",
+  "spike_open",
+  "spike_fullscreen",
+  "spike_close",
+  "spike_gm_probe",
+]
+
+[[permission]]
+identifier = "window-spike-player"
+description = "Retour borné du test ACL de la fenêtre joueurs."
+commands.allow = ["spike_report_probe"]
