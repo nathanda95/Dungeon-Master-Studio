@@ -1,4 +1,6 @@
 import { ArrowRight } from 'lucide-react'
+import { Campaigns } from './Campaigns'
+import { isTauri } from './desktop'
 import { Control } from './obsidian'
 
 export function Welcome({ openRegie }: { openRegie: () => void }) {
@@ -15,6 +17,7 @@ export function Welcome({ openRegie }: { openRegie: () => void }) {
           Ouvrir la régie
         </Control>
       </section>
+      {isTauri() && <Campaigns />}
     </div>
   )
 }

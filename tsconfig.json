@@ -10,5 +10,11 @@
     "types": ["vite/client"],
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "spikes/windows/*.ts", "vite.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "spikes/windows/*.ts",
+    "spikes/lab/*.ts",
+    "vite.config.ts"
+  ]
 }

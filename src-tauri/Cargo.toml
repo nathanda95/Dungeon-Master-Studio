@@ -4,11 +4,19 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
-window-spike = ["dep:serde"]
+window-spike = []
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-serde = { version = "1", features = ["derive"], optional = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "=0.8.6", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+symphonia = { version = "=0.5.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm"] }
 tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }

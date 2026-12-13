@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bancs d’essai Dungeon Master Studio</title>
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Bancs d’essai Dungeon Master Studio</h1>
+      <section>
+        <h2>Carte et brouillard</h2>
+        <label
+          >Taille
+          <select id="size">
+            <option>1024</option>
+            <option>4096</option>
+            <option>8192</option>
+          </select></label
+        >
+        <label
+          >Trait
+          <select id="mode">
+            <option value="reveal">Révéler</option>
+            <option value="hide">Masquer</option>
+          </select></label
+        >
+        <button id="undo">Annuler</button>
+        <button id="redo">Rétablir</button>
+        <button id="profile">Profils 1K, 4K, 8K</button>
+        <div id="map">
+          <canvas id="source"></canvas><canvas id="fog"></canvas>
+        </div>
+        <pre id="map-report" role="status"></pre>
+      </section>
+      <section>
+        <h2>Audio local</h2>
+        <label
+          >Musique <input id="music" type="file" accept=".wav,.mp3,.ogg"
+        /></label>
+        <label
+          >Ambiance 1 <input id="ambience" type="file" accept=".wav,.mp3,.ogg"
+        /></label>
+        <label
+          >Ambiance 2
+          <input id="environment" type="file" accept=".wav,.mp3,.ogg"
+        /></label>
+        <label
+          >Effet <input id="effect" type="file" accept=".wav,.mp3,.ogg"
+        /></label>
+        <div class="controls">
+          <button id="audio-start">Lire les pistes</button>
+          <button id="audio-effect">Jouer l’effet</button>
+          <button id="audio-seek">Aller à +10 s</button>
+          <button id="audio-crossfade">Fondu entre ambiances</button>
+          <button id="audio-stop">Tout arrêter</button>
+          <label
+            >Volume général
+            <input
+              id="volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.5"
+          /></label>
+          <label><input id="loop" type="checkbox" checked /> Boucle</label>
+        </div>
+        <pre id="audio-report" role="status"></pre>
+      </section>
+      <section>
+        <h2>Révélations en espace écran</h2>
+        <div id="native-reveal" hidden>
+          <label
+            >Écran cible
+            <select id="lab-screen">
+              <option value="">Choisir un écran</option>
+            </select></label
+          >
+          <button id="lab-open">Ouvrir en noir</button>
+          <button id="lab-close">Fermer joueurs</button>
+          <p id="lab-window-report" role="status"></p>
+        </div>
+        <div class="controls">
+          <button id="reveal">Révéler dix images</button>
+          <button id="repeat">Réinjecter l’événement</button>
+          <button id="restore">Restaurer l’instantané</button>
+          <button id="zoom">Changer la caméra</button>
+          <button id="black">Écran noir</button>
+          <button id="unblack">Retirer le noir</button>
+          <button id="frames">Mesurer les intervalles</button>
+        </div>
+        <div id="projection">
+          <div id="terrain"></div>
+          <div id="reveals"></div>
+          <div id="blackout" hidden></div>
+        </div>
+        <pre id="reveal-report" role="status"></pre>
+      </section>
+    </main>
+    <script type="module" src="./fog.ts"></script>
+    <script type="module" src="./audio.ts"></script>
+    <script type="module" src="./reveal.ts"></script>
+  </body>
+</html>

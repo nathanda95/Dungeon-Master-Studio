@@ -1,0 +1,34 @@
+{
+  "identifier": "com.nathanda95.dungeon-master-studio.lab",
+  "build": {
+    "beforeDevCommand": "pnpm exec vite spikes/lab",
+    "beforeBuildCommand": "pnpm exec vite build spikes/lab",
+    "frontendDist": "../spikes/lab/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "gm",
+        "title": "DMS — Bancs d’essai",
+        "width": 1180,
+        "height": 820
+      }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "lab-gm",
+          "windows": ["gm"],
+          "permissions": ["lab-controls"]
+        },
+        {
+          "identifier": "lab-player",
+          "windows": ["player"],
+          "permissions": ["core:event:allow-listen"]
+        }
+      ],
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
+      "devCsp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  }
+}

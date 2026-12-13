@@ -1,0 +1,4 @@
+{
+  "player": { "black": true },
+  "error": { "code": "invalidInput", "message": "Entrée invalide." }
+}

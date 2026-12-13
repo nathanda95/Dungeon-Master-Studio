@@ -9,9 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "format": "prettier --write src tests \"spikes/windows/*.{ts,html,css}\" index.html *.json *.mjs vite.config.ts .prettierrc.json .github/workflows \"src-tauri/tauri*.json\" src-tauri/capabilities",
-    "format:check": "prettier --check src tests \"spikes/windows/*.{ts,html,css}\" index.html *.json *.mjs vite.config.ts .prettierrc.json .github/workflows \"src-tauri/tauri*.json\" src-tauri/capabilities",
-    "lint": "eslint --max-warnings 0 src tests \"spikes/windows/*.ts\" vite.config.ts eslint.config.mjs",
+    "format": "prettier --write src tests \"spikes/{windows,lab}/*.{ts,html,css}\" \"*.html\" *.json *.mjs vite.config.ts .prettierrc.json .github/workflows \"src-tauri/tauri*.json\" src-tauri/capabilities",
+    "format:check": "prettier --check src tests \"spikes/{windows,lab}/*.{ts,html,css}\" \"*.html\" *.json *.mjs vite.config.ts .prettierrc.json .github/workflows \"src-tauri/tauri*.json\" src-tauri/capabilities",
+    "lint": "eslint --max-warnings 0 src tests \"spikes/{windows,lab}/*.ts\" vite.config.ts eslint.config.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "pnpm typecheck && vite build",

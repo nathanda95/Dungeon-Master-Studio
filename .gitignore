@@ -1,6 +1,7 @@
 /node_modules/
 /dist/
 /spikes/windows/dist/
+/spikes/lab/dist/
 /src-tauri/target/
 /src-tauri/gen/schemas/
 *.local

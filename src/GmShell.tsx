@@ -13,11 +13,14 @@ import {
   Swords,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { isTauri } from './desktop'
+import { Library } from './Library'
 import { Control } from './obsidian'
+import { PlayerControls } from './PlayerControls'
 import { Regie } from './Regie'
 import { Welcome } from './Welcome'
 
-type View = 'accueil' | 'regie'
+type View = 'accueil' | 'regie' | 'bibliotheque'
 
 const navigation = [
   {
@@ -78,9 +81,13 @@ export function GmShell() {
             <MonitorOff size={16} aria-hidden="true" />
             Diffusion indisponible
           </span>
-          <Control disabled icon={Monitor}>
-            Écran joueurs
-          </Control>
+          {isTauri() ? (
+            <PlayerControls />
+          ) : (
+            <Control disabled icon={Monitor}>
+              Écran joueurs
+            </Control>
+          )}
           <Control disabled icon={Pause}>
             Geler
           </Control>
@@ -95,7 +102,12 @@ export function GmShell() {
             <h2>{title}</h2>
             <ul>
               {links.map((link) => {
-                const next = 'view' in link ? link.view : undefined
+                const next =
+                  'view' in link
+                    ? link.view
+                    : link.label === 'Bibliothèque' && isTauri()
+                      ? 'bibliotheque'
+                      : undefined
                 return (
                   <li key={link.label}>
                     <Control
@@ -125,8 +137,10 @@ export function GmShell() {
       >
         {view === 'accueil' ? (
           <Welcome openRegie={() => navigate('regie')} />
-        ) : (
+        ) : view === 'regie' ? (
           <Regie />
+        ) : (
+          <Library />
         )}
       </main>
     </div>

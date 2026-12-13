@@ -1,0 +1,20 @@
+[[permission]]
+identifier = "gm-workspace"
+description = "Données privées et contrôles natifs de l’espace MJ."
+commands.allow = [
+  "validate_screen_point",
+  "campaigns", "save_campaign", "select_campaign", "archive_campaign", "delete_campaign",
+  "sessions", "save_session", "set_session_status",
+  "assets", "import_assets", "drop_report", "preview_asset", "delete_asset",
+  "player_screens", "open_player", "close_player", "fullscreen_player",
+]
+
+[[permission]]
+identifier = "player-state"
+description = "Lecture de la liste blanche de la fenêtre publique."
+commands.allow = ["player_state"]
+
+[[permission]]
+identifier = "lab-controls"
+description = "Commandes des fenêtres et révélations fictives du banc d’essai."
+commands.allow = ["player_screens", "open_player", "close_player", "lab_reveal"]
