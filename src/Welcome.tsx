@@ -8,7 +8,9 @@ export function Welcome() {
       <main className="workspace">
         <section className="welcome" aria-labelledby="welcome-title">
           <h1 id="welcome-title">Bienvenue, maître du jeu</h1>
-          <p>Dungeon Master Studio fonctionne en local, sans connexion Internet.</p>
+          <p>
+            Dungeon Master Studio fonctionne en local, sans connexion Internet.
+          </p>
         </section>
       </main>
     </>

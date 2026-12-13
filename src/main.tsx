@@ -6,7 +6,9 @@ import './styles.css'
 const container = document.getElementById('root')
 
 if (!container) {
-  throw new Error('Le point de montage de Dungeon Master Studio est introuvable.')
+  throw new Error(
+    'Le point de montage de Dungeon Master Studio est introuvable.',
+  )
 }
 
 createRoot(container).render(

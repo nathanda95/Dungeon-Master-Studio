@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import test from 'node:test'
+import { URL } from 'node:url'
+import { test } from 'vitest'
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
 const config = JSON.parse(read('../src-tauri/tauri.conf.json'))
 const gm = JSON.parse(read('../src-tauri/capabilities/gm.json'))
 
 test('seule la fenêtre MJ locale est déclarée, sans permission IPC', () => {
-  assert.deepEqual(config.app.windows.map(({ label }) => label), ['gm'])
+  assert.deepEqual(
+    config.app.windows.map(({ label }) => label),
+    ['gm'],
+  )
   assert.deepEqual(config.app.security.capabilities, [gm.identifier])
   assert.deepEqual(gm.windows, ['gm'])
   assert.deepEqual(gm.permissions, [])
