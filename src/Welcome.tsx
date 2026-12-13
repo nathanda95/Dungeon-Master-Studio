@@ -1,18 +1,20 @@
-export function Welcome() {
+import { ArrowRight } from 'lucide-react'
+import { Control } from './obsidian'
+
+export function Welcome({ openRegie }: { openRegie: () => void }) {
   return (
-    <>
-      <header className="top-bar">
-        <span className="wordmark">Dungeon Master Studio</span>
-        <span className="window-role">Espace MJ</span>
+    <div className="dashboard">
+      <header className="page-heading">
+        <h1 id="titre-espace-mj">Tableau de bord</h1>
+        <p>Bienvenue, maître du jeu.</p>
       </header>
-      <main className="workspace">
-        <section className="welcome" aria-labelledby="welcome-title">
-          <h1 id="welcome-title">Bienvenue, maître du jeu</h1>
-          <p>
-            Dungeon Master Studio fonctionne en local, sans connexion Internet.
-          </p>
-        </section>
-      </main>
-    </>
+      <section className="card" aria-labelledby="titre-regie">
+        <h2 id="titre-regie">Régie MJ</h2>
+        <p>Ouvrir l’espace de travail privé du maître du jeu.</p>
+        <Control variant="primary" icon={ArrowRight} onClick={openRegie}>
+          Ouvrir la régie
+        </Control>
+      </section>
+    </div>
   )
 }

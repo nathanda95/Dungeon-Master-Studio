@@ -2,7 +2,7 @@
 
 Régie desktop de jeu de rôle en présentiel. Deux fenêtres, dés physiques, carte et brouillard, jukebox, initiative manuelle et révélations narratives. Direction artistique Obsidian.
 
-Le socle DMS-001 ouvre un écran d’accueil français dans une fenêtre MJ. Le dossier `docs/data/` contient le schéma SQLite de référence testé indépendamment. Son intégration à SQLx est prévue dans DMS-010 après le spike DMS-009.
+L’application ouvre le tableau de bord dans une fenêtre MJ. La régie organise l’espace privé en zones de navigation, de scènes, de carte, de contexte et d’audio. Le dossier `docs/data/` contient le schéma SQLite de référence testé indépendamment. Son intégration à SQLx est prévue dans DMS-010 après le spike DMS-009.
 
 ## Démarrer sous Windows x64
 
@@ -20,7 +20,15 @@ pnpm install --frozen-lockfile
 pnpm tauri dev
 ```
 
-Vérifier qu'une seule fenêtre native intitulée **Dungeon Master Studio — Accueil MJ** s'ouvre et affiche **Bienvenue, maître du jeu**. Fermer puis relancer l'application pour vérifier que l'accueil s'affiche de nouveau.
+Vérifier qu'une seule fenêtre native intitulée **Dungeon Master Studio — Accueil MJ** s'ouvre sur le tableau de bord. Fermer puis relancer l'application pour vérifier que l'accueil s'affiche de nouveau.
+
+## Recette du shell MJ
+
+1. Depuis le tableau de bord, ouvrir **Régie MJ**. Vérifier la navigation et les scènes à gauche, l’espace carte au centre, le panneau contextuel à droite et la barre audio en bas.
+2. À 1280 × 720 et 1920 × 1080, utiliser Tab, Entrée et Espace pour vérifier le focus visible et replier puis rouvrir **Panneau contextuel** et **Audio et effets** indépendamment.
+3. Vérifier que les commandes de diffusion et les rubriques grisées restent désactivées. Revenir à **Accueil** depuis la navigation.
+
+Les familles Inter, Cinzel et JetBrains Mono sont embarquées avec les icônes Lucide. Le CSS prévoit les replis locaux Segoe UI, Georgia et Consolas. Les licences distribuées avec l’application sont dans `public/licenses/`.
 
 ## Vérifications et recette hors ligne
 
