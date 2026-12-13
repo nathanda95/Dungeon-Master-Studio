@@ -34,7 +34,7 @@ cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
 cargo check --locked --manifest-path src-tauri/Cargo.toml
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 cargo test --locked --manifest-path src-tauri/Cargo.toml
-pnpm tauri build --no-bundle -- --locked
+pnpm.cmd tauri build --no-bundle -- --locked
 ```
 
 Utiliser `pnpm format` pour appliquer le formatage frontend. Le workflow [CI Windows](.github/workflows/ci.yml) lance les contrôles sur les pull requests vers `main` et les pushes sur `main`, puis compile l’exécutable Windows x64. Vitest vérifie le rendu statique et la configuration. La vérification de l’ouverture sous WebView2 reste une étape de recette manuelle.

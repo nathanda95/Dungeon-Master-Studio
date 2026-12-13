@@ -66,4 +66,5 @@ jobs:
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml
 
       - name: Compiler l’exécutable Tauri Windows x64
+        shell: cmd
         run: pnpm tauri build --target x86_64-pc-windows-msvc --no-bundle -- --locked
