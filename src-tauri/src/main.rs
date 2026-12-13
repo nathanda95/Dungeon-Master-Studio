@@ -1,6 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 #[cfg(feature = "window-spike")]
+mod ipc_spike;
+#[cfg(feature = "window-spike")]
 mod window_spike;
 
 fn main() {

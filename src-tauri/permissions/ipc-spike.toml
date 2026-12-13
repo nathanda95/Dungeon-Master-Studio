@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "ipc-spike-gm"
+description = "Lancement et rapport du banc d’essai IPC."
+commands.allow = ["ipc_run", "ipc_report"]
+
+[[permission]]
+identifier = "ipc-spike-player"
+description = "Instantané public et acquittements bornés du banc d’essai IPC."
+commands.allow = ["ipc_snapshot", "ipc_observe"]

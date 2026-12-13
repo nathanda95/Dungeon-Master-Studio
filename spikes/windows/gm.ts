@@ -1,4 +1,4 @@
-import { invoke } from '@tauri-apps/api/core'
+import { Channel, invoke } from '@tauri-apps/api/core'
 
 type Position = { x: number; y: number }
 type Size = { width: number; height: number }
@@ -12,6 +12,7 @@ type Monitor = {
 type Probe = 'acl_denied' | 'unexpected_error' | 'unexpected_success'
 type Snapshot = {
   gmLabel: string
+  ipcEnabled: boolean
   screens: { key: string; monitor: Monitor }[]
   player: {
     label: string
@@ -39,6 +40,10 @@ const closeButton = element<HTMLButtonElement>('close')
 const probeButton = element<HTMLButtonElement>('probe')
 const message = element('message')
 const measurements = element('measurements')
+const ipc = element('ipc')
+const ipcReport = element('ipc-report')
+const ipcStart = element<HTMLButtonElement>('ipc-start')
+let privateMessages = 0
 
 const probeLabels: Record<Probe, string> = {
   acl_denied: 'Refus ACL confirmé depuis player.',
@@ -70,6 +75,7 @@ function updateControls() {
 }
 
 function render(snapshot: Snapshot) {
+  ipc.hidden = !snapshot.ipcEnabled
   const previous = screens.value
   const options = snapshot.screens.map(
     ({ key, monitor }) => new Option(screenDescription(monitor), key),
@@ -137,3 +143,35 @@ closeButton.addEventListener('click', () => void run('spike_close'))
 probeButton.addEventListener('click', () => void run('spike_gm_probe'))
 
 void run()
+
+async function readIpc() {
+  try {
+    const report = await invoke<Record<string, unknown>>('ipc_report')
+    ipcReport.textContent = JSON.stringify(
+      { ...report, privateMessagesGm: privateMessages },
+      null,
+      2,
+    )
+    ipcStart.disabled = report.running === true
+    if (report.running) setTimeout(() => void readIpc(), 500)
+  } catch (error) {
+    ipcReport.textContent = String(error)
+    ipcStart.disabled = false
+  }
+}
+
+ipcStart.addEventListener('click', async () => {
+  ipcStart.disabled = true
+  privateMessages = 0
+  const privateChannel = new Channel<string>(() => {
+    privateMessages++
+  })
+  try {
+    await invoke('ipc_run', { privateChannel })
+    await readIpc()
+  } catch (error) {
+    ipcReport.textContent = String(error)
+    ipcStart.disabled = false
+  }
+})
+element('ipc-refresh').addEventListener('click', () => void readIpc())

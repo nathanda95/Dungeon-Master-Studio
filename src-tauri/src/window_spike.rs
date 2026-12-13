@@ -42,12 +42,13 @@ struct PlayerWindow {
 #[serde(rename_all = "camelCase")]
 struct Snapshot {
     gm_label: String,
+    ipc_enabled: bool,
     screens: Vec<Screen>,
     player: Option<PlayerWindow>,
     probe: Option<ProbeResult>,
 }
 
-fn require_label(actual: &str, expected: &str) -> Result<(), &'static str> {
+pub(crate) fn require_label(actual: &str, expected: &str) -> Result<(), &'static str> {
     if actual == expected {
         Ok(())
     } else {
@@ -141,6 +142,7 @@ async fn spike_status(
     let probe = *probe.0.lock().map_err(|_| "État du test inaccessible.")?;
     Ok(Snapshot {
         gm_label: window.label().to_owned(),
+        ipc_enabled: crate::ipc_spike::enabled(&app),
         screens,
         player,
         probe,
@@ -166,10 +168,15 @@ async fn spike_open(
     let (position, size) = window_placement(work_area.position, work_area.size);
     *probe.0.lock().map_err(|_| "État du test inaccessible.")? = None;
 
-    let player = WebviewWindowBuilder::new(&app, PLAYER, WebviewUrl::App("player.html".into()))
-        .title("DMS-004 — Écran joueurs")
-        .background_color(Color(0, 0, 0, 255))
-        .visible(false)
+    let mut builder =
+        WebviewWindowBuilder::new(&app, PLAYER, WebviewUrl::App("player.html".into()))
+            .title("DMS-004 — Écran joueurs")
+            .background_color(Color(0, 0, 0, 255))
+            .visible(false);
+    if crate::ipc_spike::enabled(&app) {
+        builder = builder.initialization_script("globalThis.__DMS_IPC_SPIKE__ = true;");
+    }
+    let player = builder
         .build()
         .map_err(|cause| error("Création de la fenêtre joueurs impossible", cause))?;
     let placement = player
@@ -236,7 +243,9 @@ fn spike_report_probe(
 }
 
 pub fn install(builder: Builder<Wry>) -> Builder<Wry> {
+    use crate::ipc_spike::*;
     builder
+        .manage(IpcState::default())
         .manage(Probe::default())
         .invoke_handler(tauri::generate_handler![
             spike_status,
@@ -244,7 +253,11 @@ pub fn install(builder: Builder<Wry>) -> Builder<Wry> {
             spike_fullscreen,
             spike_close,
             spike_gm_probe,
-            spike_report_probe
+            spike_report_probe,
+            ipc_snapshot,
+            ipc_observe,
+            ipc_run,
+            ipc_report
         ])
         .on_window_event(|window, event| {
             if window.label() == GM && matches!(event, WindowEvent::Destroyed) {

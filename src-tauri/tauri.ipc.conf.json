@@ -1,0 +1,24 @@
+{
+  "identifier": "com.nathanda95.dungeon-master-studio.ipc-spike",
+  "app": {
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "ipc-spike-gm",
+          "windows": ["gm"],
+          "permissions": ["window-spike-gm", "ipc-spike-gm"]
+        },
+        {
+          "identifier": "ipc-spike-player",
+          "windows": ["player"],
+          "permissions": [
+            "window-spike-player",
+            "ipc-spike-player",
+            "core:event:allow-listen",
+            "core:event:allow-unlisten"
+          ]
+        }
+      ]
+    }
+  }
+}
