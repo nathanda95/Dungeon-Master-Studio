@@ -19,9 +19,17 @@ test('seule la fenêtre MJ ouvre au démarrage et le joueur ne reçoit que son c
     player.identifier,
   ])
   assert.deepEqual(gm.windows, ['gm'])
-  assert.deepEqual(gm.permissions, ['gm-workspace'])
+  assert.deepEqual(gm.permissions, [
+    'gm-workspace',
+    'core:event:allow-listen',
+    'core:event:allow-unlisten',
+  ])
   assert.deepEqual(player.windows, ['player'])
-  assert.deepEqual(player.permissions, ['player-state'])
+  assert.deepEqual(player.permissions, [
+    'player-state',
+    'player-projection',
+    'core:event:allow-listen',
+  ])
   assert.equal(player.remote, undefined)
   assert.match(
     read('../src-tauri/permissions/production.toml'),

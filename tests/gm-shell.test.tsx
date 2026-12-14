@@ -78,7 +78,7 @@ test('les fonctionnalités futures sont signalées et leurs commandes désactiv�
       screen.getByRole<HTMLButtonElement>('button', { name }),
     ),
   ]
-  expect(unavailable).toHaveLength(10)
+  expect(unavailable).toHaveLength(12)
   expect(unavailable.every((button) => button.disabled)).toBe(true)
   expect(screen.getByText('Diffusion indisponible')).toBeTruthy()
   expect(screen.getByText('Lecture et mixage indisponibles.')).toBeTruthy()

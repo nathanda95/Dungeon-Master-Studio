@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react'
 import { Monitor } from 'lucide-react'
 import { command, errorMessage } from './desktop'
+import { savePreferences } from './preferences'
 import { Control } from './obsidian'
 
 type Screen = { key: string; title: string }
 
-export function PlayerControls() {
+export function PlayerControls({
+  preferredTarget,
+  onTarget,
+}: {
+  preferredTarget: string
+  onTarget: () => void
+}) {
   const [configuration, setConfiguration] = useState(false)
   const [screens, setScreens] = useState<Screen[]>([])
-  const [target, setTarget] = useState('')
   const [opened, setOpened] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -23,9 +29,6 @@ export function PlayerControls() {
         if (!active) return
         setScreens(items)
         setOpened(isOpen)
-        setTarget((previous) =>
-          items.some((item) => item.key === previous) ? previous : '',
-        )
       } catch (error) {
         if (active) setError(errorMessage(error))
       }
@@ -37,6 +40,10 @@ export function PlayerControls() {
       window.clearInterval(timer)
     }
   }, [configuration])
+
+  const target = screens.some((screen) => screen.key === preferredTarget)
+    ? preferredTarget
+    : ''
 
   async function act(name: string, args?: Record<string, unknown>) {
     setBusy(true)
@@ -75,7 +82,10 @@ export function PlayerControls() {
           <select
             value={target}
             disabled={opened || busy}
-            onChange={(event) => setTarget(event.target.value)}
+            onChange={(event) => {
+              if (savePreferences({ screen: event.target.value })) onTarget()
+              else setError('Impossible d’enregistrer l’écran cible.')
+            }}
           >
             <option value="">Choisir un écran</option>
             {screens.map((screen, index) => (

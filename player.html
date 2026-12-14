@@ -6,5 +6,21 @@
     <title>Dungeon Master Studio — Écran joueurs</title>
     <link rel="stylesheet" href="/src/player.css" />
   </head>
-  <body></body>
+  <body>
+    <img id="published" alt="" hidden />
+    <div id="map-published" hidden></div>
+    <section
+      id="combat-published"
+      aria-label="Ordre de combat"
+      hidden
+    ></section>
+    <section
+      id="reveals-published"
+      class="reveal-layer"
+      aria-label="Découvertes"
+      hidden
+    ></section>
+    <div id="reveal-title" aria-live="polite" hidden></div>
+    <script type="module" src="/src/player.tsx"></script>
+  </body>
 </html>

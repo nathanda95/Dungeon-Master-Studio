@@ -12,6 +12,8 @@ pub struct Campaign {
     description: String,
     archived: bool,
     updated_at_ms: i64,
+    ruleset_name: Option<String>,
+    ruleset_version: Option<String>,
 }
 
 #[derive(FromRow, Serialize)]
@@ -38,7 +40,7 @@ pub async fn campaigns(
     pool: State<'_, SqlitePool>,
 ) -> Result<Vec<Campaign>> {
     contracts::gm(&window)?;
-    Ok(sqlx::query_as("SELECT id,name,description,archived,updated_at_ms FROM campaigns ORDER BY archived,updated_at_ms DESC,id")
+    Ok(sqlx::query_as("SELECT c.id,c.name,c.description,c.archived,c.updated_at_ms,r.name AS ruleset_name,r.version AS ruleset_version FROM campaigns c LEFT JOIN rulesets r ON r.id=c.ruleset_id ORDER BY c.archived,c.updated_at_ms DESC,c.id")
         .fetch_all(&*pool).await?)
 }
 
@@ -63,8 +65,8 @@ async fn store_campaign(pool: &SqlitePool, entry: Entry) -> Result<String> {
         Ok(id)
     } else {
         let id = Uuid::new_v4().to_string();
-        sqlx::query("INSERT INTO campaigns(id,name,description,created_at_ms,updated_at_ms) VALUES(?,?,?,?,?)")
-            .bind(&id).bind(name).bind(description).bind(now).bind(now).execute(pool).await?;
+        sqlx::query("INSERT INTO campaigns(id,name,description,created_at_ms,updated_at_ms,ruleset_id) VALUES(?,?,?,?,?,?)")
+            .bind(&id).bind(name).bind(description).bind(now).bind(now).bind(crate::dnd2024::RULESET_ID).execute(pool).await?;
         Ok(id)
     }
 }
@@ -102,6 +104,7 @@ pub async fn select_campaign(
     if result.rows_affected() != 1 {
         return Err(sqlx::Error::RowNotFound.into());
     }
+    crate::projection::invalidate(window.app_handle(), None);
     Ok(())
 }
 
@@ -253,12 +256,51 @@ pub async fn set_session_status(
     confirmed: bool,
 ) -> Result<()> {
     contracts::gm(&window)?;
-    change_session(&pool, &campaign_id, &id, &status, confirmed).await
+    change_session(&pool, &campaign_id, &id, &status, confirmed).await?;
+    if status == "running" {
+        crate::projection::invalidate(window.app_handle(), None);
+    } else {
+        crate::projection::invalidate(window.app_handle(), Some(&id));
+    }
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn campaign_creation_defaults_to_dnd2024_and_edition_survives_rename() {
+        tauri::async_runtime::block_on(async {
+            let folder = tempfile::tempdir().unwrap();
+            let db = crate::database::open(&folder.path().join("campaign.sqlite"))
+                .await
+                .unwrap();
+            let id = store_campaign(
+                &db,
+                Entry {
+                    id: None,
+                    name: "Premier nom".into(),
+                    description: String::new(),
+                },
+            )
+            .await
+            .unwrap();
+            store_campaign(
+                &db,
+                Entry {
+                    id: Some(id.clone()),
+                    name: "Deuxième nom".into(),
+                    description: String::new(),
+                },
+            )
+            .await
+            .unwrap();
+            let version:String=sqlx::query_scalar("SELECT r.version FROM campaigns c JOIN rulesets r ON c.ruleset_id=r.id WHERE c.id=?")
+                .bind(id).fetch_one(&db).await.unwrap();
+            assert_eq!(version, "5.2.1");
+        });
+    }
+
     #[test]
     fn lifecycle_and_campaign_context_are_transactional() {
         tauri::async_runtime::block_on(async {

@@ -105,9 +105,14 @@ pub struct PlayerState {
 }
 
 #[tauri::command]
-pub fn player_state(window: WebviewWindow) -> Result<PlayerState> {
+pub fn player_state(
+    window: WebviewWindow,
+    state: tauri::State<'_, crate::projection::Projection>,
+) -> Result<PlayerState> {
     role(window.label(), "player")?;
-    Ok(PlayerState { black: true })
+    Ok(PlayerState {
+        black: state.is_black()?,
+    })
 }
 
 #[tauri::command]

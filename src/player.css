@@ -3,3 +3,68 @@ body {
   margin: 0;
   background: #000;
 }
+
+#published {
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+}
+
+#published[hidden] {
+  display: none;
+}
+
+#map-published,
+#map-published .map-renderer {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+#map-published[hidden] {
+  display: none;
+}
+
+#combat-published:not([hidden]) {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  max-width: 35vw;
+  padding: 0.4rem 1rem;
+  color: #e7dfc9;
+  background: #171a21;
+  border: 1px solid #343b47;
+  border-radius: 8px;
+  font:
+    1rem system-ui,
+    sans-serif;
+}
+
+#combat-published li[aria-current='step'] {
+  color: #e4ba76;
+  font-weight: bold;
+}
+
+#reveals-published {
+  z-index: 5;
+}
+
+#reveal-title:not([hidden]) {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  max-width: 80vw;
+  padding: 0.7em 1.3em;
+  border: 1px solid #c5a46d;
+  border-radius: 6px;
+  background: #111318ec;
+  color: #e7dfc9;
+  text-align: center;
+  font:
+    600 clamp(1.3rem, 3vw, 2.8rem) Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}

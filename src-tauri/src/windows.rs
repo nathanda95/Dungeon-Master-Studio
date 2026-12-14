@@ -164,6 +164,7 @@ pub fn watch(app: AppHandle) {
                 continue;
             };
             let Ok(monitors) = app.available_monitors() else {
+                crate::projection::invalidate(&app, None);
                 let _ = player.destroy();
                 continue;
             };
@@ -182,6 +183,7 @@ pub fn watch(app: AppHandle) {
                 })
                 .unwrap_or(true);
             if lost {
+                crate::projection::invalidate(&app, None);
                 let _ = player.hide();
                 let _ = player.destroy();
             }

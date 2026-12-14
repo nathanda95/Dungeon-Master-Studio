@@ -58,3 +58,7 @@ Pour les règles de contribution, lire [AGENTS.md](AGENTS.md), la [baseline](doc
 - [Backlog structuré](docs/backlog/backlog.json) et [CSV](docs/backlog/backlog.csv).
 
 La baseline synthétise PDD/FDD/TDD ; les textes originaux complets, rédigés dans la conversation, ne sont pas des fichiers joints à ce pack. Les éléments exacts du DDD et des maquettes sont inclus. Exporter éventuellement ces trois documents originaux dans `docs/reference/`.
+
+### Character & Bestiary Update
+
+La [conception D&D 2024](docs/reference/CHARACTER_BESTIARY_2024.md) décrit le jalon M7, la compatibilité des campagnes et la recette DMS-051. Les nouvelles campagnes affichent leur référentiel dans le tableau de bord.

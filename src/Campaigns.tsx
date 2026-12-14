@@ -3,6 +3,8 @@ import { command, errorMessage, needsConfirmation } from './desktop'
 import { Control } from './obsidian'
 
 type Campaign = {
+  rulesetName?: string | null
+  rulesetVersion?: string | null
   id: string
   name: string
   description: string
@@ -151,6 +153,13 @@ export function Campaigns() {
           {campaigns.map((campaign) => (
             <li key={campaign.id}>
               <strong>{campaign.name}</strong>
+              <span>
+                {campaign.rulesetName
+                  ? [campaign.rulesetName, campaign.rulesetVersion]
+                      .filter(Boolean)
+                      .join(' · ')
+                  : 'Référentiel non renseigné'}
+              </span>
               {campaign.archived && <span>Archivée</span>}
               <div className="studio-actions">
                 {!campaign.archived && (

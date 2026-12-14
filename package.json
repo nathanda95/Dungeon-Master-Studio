@@ -22,9 +22,11 @@
     "@fontsource/inter": "5.3.2",
     "@fontsource/jetbrains-mono": "5.3.1",
     "@tauri-apps/api": "2.13.0",
+    "konva": "10.14.0",
     "lucide-react": "1.91.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-konva": "19.3.2"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

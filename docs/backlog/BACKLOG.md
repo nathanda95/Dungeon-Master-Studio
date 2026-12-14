@@ -127,3 +127,40 @@ TODO → IN PROGRESS → READY FOR REVIEW → DONE. BLOCKED si dépendance, test
 - V1.0 — Stabilisation, optimisation, documentation et distribution.
 
 Ces épics restent dans la vision produit ; aucun ticket de V0.2+ n’est nécessaire pour déclarer la V0.1 complète. Les spécifications et migrations associées seront détaillées au moment utile.
+
+## M7 — Character & Bestiary Update (D&D 2024)
+
+| Ticket | Intitulé | Priorité | Taille | Dépendances |
+|---|---|---|---|---|
+| [DMS-051](tickets/DMS-051.md) | Référentiel D&D 2024 et fondations du modèle de données | P1 | M | DMS-010, DMS-035 |
+| [DMS-052](tickets/DMS-052.md) | Fiches complètes des personnages joueurs | P1 | L | DMS-051 |
+| [DMS-053](tickets/DMS-053.md) | Assistant universel de jets D&D 2024 | P1 | L | DMS-051, DMS-052 |
+| [DMS-054](tickets/DMS-054.md) | Attaques, capacités, traits et ressources | P1 | M | DMS-052 |
+| [DMS-055](tickets/DMS-055.md) | Grimoire et gestion de la magie | P1 | L | DMS-052, DMS-054 |
+| [DMS-056](tickets/DMS-056.md) | Inventaire, équipement et monnaie | P1 | L | DMS-052, DMS-054 |
+| [DMS-057](tickets/DMS-057.md) | Repos et progression des personnages | P1 | L | DMS-054, DMS-055, DMS-056 |
+| [DMS-058](tickets/DMS-058.md) | Intégration générale et validation | P1 | L | DMS-052, DMS-053, DMS-054, DMS-055, DMS-056, DMS-057, DMS-059, DMS-060 |
+| [DMS-059](tickets/DMS-059.md) | Fiches complètes du bestiaire D&D 2024 | P1 | L | DMS-051, DMS-053, DMS-054, DMS-055 |
+| [DMS-060](tickets/DMS-060.md) | Compendium français SRD 5.2.1 | P1 | L | DMS-051, DMS-055, DMS-056, DMS-059 |
+
+Ordre : 051 → 052 → 053 → 054 → 055 → 056 → 057 → 059 → 060 → 058. La consolidation DMS-058 clôt le jalon. DMS-060 vérifie et réutilise le travail éventuel de DMS-049.
+
+## M8 — Compendium structuré et fiches lisibles en partie
+
+La capture du Chef gobelin (variante) montre le texte SRD dans « Notes privées », avec un séparateur littéral et les colonnes MOD et JS dispersées. DMS-061 corrige en priorité ce parcours sur les fiches existantes. DMS-064 ajoute ensuite une lecture structurée réutilisable en partie.
+
+| Ticket | Intitulé | Priorité | Taille | Dépendances |
+|---|---|---|---|---|
+| [DMS-061](tickets/DMS-061.md) | Séparer les notes privées du texte SRD | P1 | M | DMS-060 |
+| [DMS-062](tickets/DMS-062.md) | Fiabiliser l’import et la couverture du SRD français | P1 | L | DMS-060 |
+| [DMS-063](tickets/DMS-063.md) | Structurer les profils du bestiaire | P1 | L | DMS-062 |
+| [DMS-064](tickets/DMS-064.md) | Créer une fiche de lecture du bestiaire et un accès rapide en combat | P1 | L | DMS-061, DMS-063 |
+| [DMS-065](tickets/DMS-065.md) | Structurer les sorts et leur ajout au grimoire | P1 | L | DMS-062 |
+| [DMS-066](tickets/DMS-066.md) | Structurer l’équipement et son ajout à l’inventaire | P1 | L | DMS-062 |
+| [DMS-067](tickets/DMS-067.md) | Relier classes et options de personnage aux entrées du SRD | P1 | L | DMS-062, DMS-065 |
+| [DMS-068](tickets/DMS-068.md) | Ajouter les filtres par catégorie dans le compendium | P1 | M | DMS-063, DMS-065, DMS-066, DMS-067 |
+| [DMS-069](tickets/DMS-069.md) | Recetter le compendium enrichi et ses données historiques | P1 | M | DMS-064, DMS-068 |
+
+Démarrer par DMS-061. DMS-062 peut avancer en parallèle. Une fois l’import fiabilisé, traiter le bestiaire, les sorts et l’équipement. DMS-064 devient alors accessible dès que le bestiaire est structuré. DMS-069 clôt le jalon avec la recette M716, dont une validation humaine sous Windows natif.
+
+Le périmètre couvre le contenu SRD français autorisé, ses variantes locales et ses liens vers les outils MJ. Les extensions commerciales, la diffusion des fiches privées et l’automatisation des règles sont hors périmètre.

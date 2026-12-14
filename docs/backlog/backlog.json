@@ -818,5 +818,315 @@
     "acceptance": "Raccourcis conflits signalés ; réduction animations respectée ; blackout prioritaire ; pas de régression reveal ni carte.",
     "tests": "Tests clavier, animations, projection, revue visuelle.",
     "status": "TODO"
+  },
+  {
+    "id": "DMS-051",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-010",
+      "DMS-035"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Référentiel D&D 2024 et fondations du modèle de données",
+    "scope": "Préparer une architecture métier et un modèle de données capables de représenter des fiches complètes de personnages et de créatures.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Migration v3, valeurs absentes, modificateurs, maîtrise et instantanés privés.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-052",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-051"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Fiches complètes des personnages joueurs",
+    "scope": "Créer une véritable fiche de personnage numérique conforme aux champs fonctionnels de la fiche officielle D&D 2024.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Persistance des champs, multiclassage, sauvegardes distinctes et aperçu de combat.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-053",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-051",
+      "DMS-052"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Assistant universel de jets D&D 2024",
+    "scope": "Permettre au maître du jeu de déterminer instantanément le résultat minimum à obtenir sur un dé physique pour réussir une action.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "DD, maîtrise et expertise, avantage, épuisement, bonus variables et jets groupés.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-054",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-052"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Attaques, capacités, traits et ressources",
+    "scope": "Permettre de représenter l'ensemble des actions et capacités d'un personnage ou d'une créature.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Attaques distinctes, ressources bornées et dépense volontaire.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-055",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-052",
+      "DMS-054"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Grimoire et gestion de la magie",
+    "scope": "Créer un grimoire complet pour les personnages et les créatures capables de lancer des sorts.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "DD des sorts, pacte, concentration et consommation indépendante.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-056",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-052",
+      "DMS-054"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Inventaire, équipement et monnaie",
+    "scope": "Créer un inventaire complet associé aux personnages.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Quantités, monnaie, harmonisation, CA et attribution volontaire.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-057",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-054",
+      "DMS-055",
+      "DMS-056"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Repos et progression des personnages",
+    "scope": "Permettre de suivre les ressources et l'évolution des personnages entre les combats et les sessions.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Éligibilité, dés de vie physiques, pacte et récupérations partielles.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-058",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-052",
+      "DMS-053",
+      "DMS-054",
+      "DMS-055",
+      "DMS-056",
+      "DMS-057",
+      "DMS-059",
+      "DMS-060"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Intégration générale et validation",
+    "scope": "Consolider la mise à jour Character & Bestiary et garantir sa cohérence avec toutes les fonctionnalités existantes.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Recette native, migration, confidentialité et tests antérieurs.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-059",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-051",
+      "DMS-053",
+      "DMS-054",
+      "DMS-055"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Fiches complètes du bestiaire D&D 2024",
+    "scope": "Transformer le bestiaire existant en véritable compendium de monstres, avec des profils complets correspondant aux règles révisées de D&D 2024/2025.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "FP fractionnaires, défenses, recharges, ressources indépendantes et variantes.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-060",
+    "milestone": "M7",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-051",
+      "DMS-055",
+      "DMS-056",
+      "DMS-059"
+    ],
+    "references": "Conception Character & Bestiary; SRD 5.2.1 FR",
+    "title": "Compendium français SRD 5.2.1",
+    "scope": "Intégrer un véritable compendium de contenu D&D 2024 légalement redistribuable et disponible hors ligne.",
+    "acceptance": "Les exigences fonctionnelles détaillées sont vérifiées avec les essais ciblés ci-dessous.",
+    "tests": "Import répété, erreurs, variantes, licences et consultation hors ligne.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-061",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-060"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Séparer les notes privées du texte SRD",
+    "scope": "Afficher la source et le contenu SRD dans un espace de lecture dédié, puis donner aux notes du MJ toute la largeur utile.",
+    "acceptance": "Le Chef gobelin (variante) affiche CA, PV et vitesse une seule fois dans le résumé. La référence SRD est distincte, les séparateurs littéraux sont traités à l’affichage et les notes restent éditables et lisibles après réouverture.",
+    "tests": "Tester une variante existante, une variante neuve, une fiche sans source et une variante annotée.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-062",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-060"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Fiabiliser l’import et la couverture du SRD français",
+    "scope": "Faire évoluer le pipeline existant avec des identifiants stables, une provenance par entrée et un rapport de couverture vérifiable.",
+    "acceptance": "Deux imports de la même source produisent le même corpus. Le rapport compare les entrées au corpus actuel (330 créatures, 339 sorts comme point de départ), justifie les écarts et distingue les champs absents des champs non interprétés.",
+    "tests": "Tester double import, paragraphes, tableaux, profils sur plusieurs pages, corrections référencées et consultation hors ligne.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-063",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-062"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Structurer les profils du bestiaire",
+    "scope": "Renseigner les caractéristiques, jets de sauvegarde, défenses, sens, déplacements, traits, actions, actions bonus, réactions et recharges lorsqu’ils figurent dans la source.",
+    "acceptance": "Le Chef gobelin restitue ses six caractéristiques et ses actions dans les bonnes rubriques. Les profils complexes conservent leurs restrictions et les champs incertains restent identifiables.",
+    "tests": "Comparer Chef gobelin (variante) et un profil complexe au SRD. Vérifier trois copies indépendantes dans une rencontre.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-064",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-061",
+      "DMS-063"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Créer une fiche de lecture du bestiaire et un accès rapide en combat",
+    "scope": "Partager un lecteur Obsidian entre compendium, fiche de créature et consultation depuis le combat MJ.",
+    "acceptance": "CA, PV, vitesse, initiative de référence et FP sont immédiatement repérables si disponibles. Le tableau des caractéristiques aligne valeur, MOD et JS. Traits et actions se lisent par blocs avec notes privées et source séparées.",
+    "tests": "Reprendre la capture du Chef gobelin à 1280 × 720 et 1920 × 1080, tester libellés longs, clavier et défilement, puis vérifier l’écran joueurs.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-065",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-062"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Structurer les sorts et leur ajout au grimoire",
+    "scope": "Renseigner niveau, école, classes référencées, incantation, composants, portée, durée, concentration, rituel, sauvegardes et effets explicites.",
+    "acceptance": "Le MJ consulte un sort, vérifie sa source et crée une copie typée dans un grimoire sélectionné par confirmation. Les valeurs copiées restent éditables et indépendantes du catalogue.",
+    "tests": "Vérifier un tour de magie, un rituel, un sort à concentration et un sort à mise à l’échelle. Tester annulation et copie.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-066",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-062"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Structurer l’équipement et son ajout à l’inventaire",
+    "scope": "Renseigner prix, poids, rareté, propriétés, maîtrise, harmonisation, dégâts et CA selon la catégorie et la source.",
+    "acceptance": "Le MJ peut copier un objet typé avec quantité explicite vers la fiche choisie. Les valeurs absentes apparaissent comme non renseignées et l’objet créé reste indépendant du catalogue.",
+    "tests": "Vérifier arme avec maîtrise, armure, équipement ordinaire et objet magique. Tester annulation, quantité et provenance.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-067",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "L",
+    "depends_on": [
+      "DMS-062",
+      "DMS-065"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Relier classes et options de personnage aux entrées du SRD",
+    "scope": "Vérifier la couverture des classes, sous-classes, espèces, historiques, dons, capacités et règles puis créer les liens explicites vers les entrées correspondantes.",
+    "acceptance": "Les sections longues sont consultables et les relations vérifiées se parcourent dans les deux sens lorsque pertinent. Les sections incomplètes ou ambiguës figurent au rapport.",
+    "tests": "Vérifier une classe, une sous-classe et ses capacités, une liste de sorts et une référence non résolue.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-068",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-063",
+      "DMS-065",
+      "DMS-066",
+      "DMS-067"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Ajouter les filtres par catégorie dans le compendium",
+    "scope": "Ajouter recherche insensible aux accents et filtres combinables sur les champs fiables des créatures, sorts et objets.",
+    "acceptance": "La liste affiche ses résultats et permet de vider les filtres. Les données non renseignées restent distinctes des réponses négatives. La sélection et le clavier fonctionnent après filtrage.",
+    "tests": "Chercher le Chef gobelin par nom et FP. Combiner taille et déplacement, classe et concentration, ainsi que rareté et harmonisation.",
+    "status": "TODO"
+  },
+  {
+    "id": "DMS-069",
+    "milestone": "M8",
+    "priority": "P1",
+    "size": "M",
+    "depends_on": [
+      "DMS-064",
+      "DMS-068"
+    ],
+    "references": "Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716",
+    "title": "Recetter le compendium enrichi et ses données historiques",
+    "scope": "Compléter le scénario M716 et consigner la couverture du corpus, les limites et les résultats de la recette Windows.",
+    "acceptance": "Les parcours de consultation, filtres, copies et reprises sont rejouables hors ligne. Les notes, variantes et instantanés existants gardent leurs données, et l’écran joueurs garde son état explicitement public.",
+    "tests": "Tester une base existante sur copie, une base neuve, réimport, redémarrage, copie vers fiche, création de rencontre et consultation en combat. Consigner séparément WSL et Windows natif.",
+    "status": "TODO"
   }
 ]

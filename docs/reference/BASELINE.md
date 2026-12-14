@@ -43,3 +43,7 @@ Synthèse opérationnelle rédigée pour le backlog à partir du PDD V1.1, FDD V
 
 ## Arbitrages de backlog
 Les six spikes sont des tickets distincts ; un résultat bloqué ou négatif n’est pas une validation. M3 constitue un alpha P0 de secours, pas la V0.1 complète. Les fonctionnalités P1 peuvent être travaillées en parallèle lorsque les dépendances sont prêtes, sans repousser le socle P0. Les tickets 049–050 sont facultatifs. Les documents originaux et la revue humaine prévalent sur une simplification du backlog.
+
+## Extension Character & Bestiary
+
+Le jalon M7 complète les périmètres produit, fonctionnel et technique de cette synthèse. Voir la [conception D&D 2024](CHARACTER_BESTIARY_2024.md).

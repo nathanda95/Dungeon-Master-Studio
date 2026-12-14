@@ -300,3 +300,7 @@ Le prochain livrable est le backlog DMS : fondations, spikes, migration SQLx, re
 
 ---
 Fin du Data Design Document V1.0 — Obsidian / Dungeon Master Studio.
+
+## Extension DMS-051
+
+La migration de production 0004 ajoute D&D 2024, version 5.2.1, à rulesets. Le service Rust l’assigne aux nouvelles campagnes. Les associations existantes sont conservées. Les profils facultatifs sont enregistrés sous dnd2024V1 dans characters.sheet_json et creature_templates.statblock_json. Les colonnes de santé, défense et vitesse de marche existantes restent propriétaires de ces valeurs. Les écritures de profil ciblent la clé JSON et préservent les autres champs. Le profil de référence et ses valeurs dérivées sont copiés dans le snapshot privé lors d’un ajout au combat. Voir la [conception M7](../reference/CHARACTER_BESTIARY_2024.md).

@@ -21,3 +21,19 @@ export function needsConfirmation(error: unknown) {
     error.code === 'confirmationRequired'
   )
 }
+
+export async function preparePrivateScene(sceneId: string) {
+  try {
+    await command('prepare_scene', { sceneId })
+  } catch (error) {
+    if (!needsConfirmation(error)) throw error
+    if (
+      !window.confirm(
+        'Un combat est en cours. Préparer cette scène en conservant le combat ?',
+      )
+    )
+      return false
+    await command('prepare_scene', { sceneId, confirmed: true })
+  }
+  return true
+}

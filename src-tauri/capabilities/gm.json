@@ -3,5 +3,9 @@
   "identifier": "gm",
   "description": "Interface privée du maître du jeu.",
   "windows": ["gm"],
-  "permissions": ["gm-workspace"]
+  "permissions": [
+    "gm-workspace",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
 }

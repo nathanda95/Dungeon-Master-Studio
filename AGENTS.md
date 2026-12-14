@@ -22,3 +22,7 @@ Dépôt officiel : https://github.com/nathanda95/Dungeon-Master-Studio
 - Distinguer test navigateur, test natif Windows, test physique double écran et inspection manuelle. Si une commande ou un matériel manque, indiquer BLOCKED/NOT RUN avec raison ; ne pas prétendre avoir testé. Mesures avec environnement et protocole.
 - Ne pas commiter de données privées ou de secrets. Ne pas pousser, créer de release, modifier GitHub, ni faire de commit automatiquement sans demande explicite ; ne pas effacer de modifications utilisateur.
 - Compte rendu final : ticket, fichiers, changements, commandes et résultats réels, limites, étapes de recette humaine, état READY FOR REVIEW / BLOCKED. L’utilisateur valide avant DONE. Aucun autre ticket ne doit être commencé automatiquement.
+
+## Jalon M7
+- Lire la [conception Character & Bestiary](docs/reference/CHARACTER_BESTIARY_2024.md). Préserver le référentiel des anciennes campagnes et garder les profils complets dans l’espace MJ.
+- Les calculs peuvent détailler le seuil et interpréter un résultat physique saisi. Le MJ contrôle les jets, l’application des effets et les changements narratifs.

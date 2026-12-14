@@ -1,10 +1,29 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod assets;
+mod audio_catalog;
+mod audio_stream;
+mod backup;
+mod combat;
+mod combat_effects;
+mod compendium;
 mod contracts;
 mod database;
+mod dnd2024;
+mod dnd_checks;
+mod encounters;
+mod journal;
+mod library;
+mod maps;
 mod production;
+mod projection;
 mod reveal_lab;
+mod reveal_studio;
+mod sheets;
+mod studio;
+#[cfg(test)]
+mod test_support;
+mod tokens;
 mod windows;
 mod workspaces;
 

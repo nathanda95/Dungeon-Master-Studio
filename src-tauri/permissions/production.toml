@@ -3,16 +3,33 @@ identifier = "gm-workspace"
 description = "Données privées et contrôles natifs de l’espace MJ."
 commands.allow = [
   "validate_screen_point",
+  "reveal_context", "reveal_publish", "reveal_history", "reveal_edit", "reveal_resume",
+  "reveal_catalog", "reveal_save", "reveal_save_group", "reveal_archive", "reveal_scene_links", "reveal_link_scene",
+  "combat_list", "combat_create", "combat_health_history", "combat_action",
+  "sheets_list", "sheet_profile", "sheet_rest", "sheet_discoveries", "sheet_grant_discovery", "compendium_search", "compendium_copy_creature", "dnd_check", "sheet_save_profile", "sheet_save", "sheet_archive", "sheet_add_to_combat", "sheet_commit_health",
+  "encounter_list", "encounter_save", "encounter_activate",
+  "audio_collections", "audio_save_collection", "audio_remove_collection", "audio_link_preset", "soundboard_list", "soundboard_save", "soundboard_remove",
+  "studio_scenes", "studio_sessions", "studio_create_scene", "studio_edit", "studio_reorder", "studio_copy_scene",
+  "backup_list", "backup_create", "backup_restore",
+  "library_entries", "library_folders", "library_save_folder", "library_remove_folder", "library_update", "library_thumbnail",
   "campaigns", "save_campaign", "select_campaign", "archive_campaign", "delete_campaign",
   "sessions", "save_session", "set_session_status",
   "assets", "import_assets", "drop_report", "preview_asset", "delete_asset",
   "player_screens", "open_player", "close_player", "fullscreen_player",
+  "gm_projection", "projection_control", "projection_combat", "create_image_scene", "prepare_scene", "broadcast_scene",
+  "map_view", "map_grid", "map_tokens", "edit_map_token", "map_camera", "map_fog",
+  "journal_notes", "journal_new_id", "journal_save", "journal_delete", "close_gm_after_journal",
 ]
 
 [[permission]]
 identifier = "player-state"
 description = "Lecture de la liste blanche de la fenêtre publique."
 commands.allow = ["player_state"]
+
+[[permission]]
+identifier = "player-projection"
+description = "Instantané et octets de l’image actuellement publique."
+commands.allow = ["projection_snapshot", "projection_image", "projection_token_image", "projection_reveal_image"]
 
 [[permission]]
 identifier = "lab-controls"

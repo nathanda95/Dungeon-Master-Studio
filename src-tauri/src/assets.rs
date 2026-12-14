@@ -130,7 +130,7 @@ fn format(bytes: &[u8]) -> Result<MediaFormat> {
     Err(unsupported())
 }
 
-fn safe_name(value: &str) -> bool {
+pub(crate) fn safe_name(value: &str) -> bool {
     let Some((hash, extension)) = value.split_once('.') else {
         return false;
     };
@@ -141,7 +141,7 @@ fn safe_name(value: &str) -> bool {
         && matches!(extension, "png" | "jpg" | "webp" | "ogg" | "wav" | "mp3")
 }
 
-fn read_bounded(path: &Path) -> Result<Vec<u8>> {
+pub(crate) fn read_bounded(path: &Path) -> Result<Vec<u8>> {
     let metadata = fs::symlink_metadata(path).map_err(|_| storage())?;
     if !metadata.is_file() || metadata.len() > LIMIT {
         return Err(Error::invalid("Fichier ordinaire requis, limité à 32 Mio."));
@@ -287,20 +287,28 @@ pub async fn preview_asset(
 ) -> Result<Response> {
     contracts::gm(&window)?;
     contracts::id(&id)?;
-    let relative: String = sqlx::query_scalar(
-        "SELECT relative_path FROM assets JOIN asset_files ON sha256=file_hash WHERE assets.id=?",
+    Ok(Response::new(load_asset(&pool, &media, &id).await?.1))
+}
+
+pub async fn load_asset(pool: &SqlitePool, media: &Media, id: &str) -> Result<(String, Vec<u8>)> {
+    let (path, mime) = asset_path(pool, media, id).await?;
+    let bytes = tauri::async_runtime::spawn_blocking(move || read_bounded(&path))
+        .await
+        .map_err(|_| storage())??;
+    Ok((mime, bytes))
+}
+
+pub async fn asset_path(pool: &SqlitePool, media: &Media, id: &str) -> Result<(PathBuf, String)> {
+    let (relative, mime): (String, String) = sqlx::query_as(
+        "SELECT relative_path,mime_type FROM assets JOIN asset_files ON sha256=file_hash WHERE assets.id=?",
     )
     .bind(id)
-    .fetch_one(&*pool)
+    .fetch_one(pool)
     .await?;
     if !safe_name(&relative) {
         return Err(unsupported());
     }
-    let path = media.root.join(relative);
-    let bytes = tauri::async_runtime::spawn_blocking(move || read_bounded(&path))
-        .await
-        .map_err(|_| storage())??;
-    Ok(Response::new(bytes))
+    Ok((media.root.join(relative), mime))
 }
 
 #[tauri::command]

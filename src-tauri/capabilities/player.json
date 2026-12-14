@@ -3,5 +3,9 @@
   "identifier": "player",
   "description": "État public minimal.",
   "windows": ["player"],
-  "permissions": ["player-state"]
+  "permissions": [
+    "player-state",
+    "player-projection",
+    "core:event:allow-listen"
+  ]
 }
