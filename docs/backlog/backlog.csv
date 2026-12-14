@@ -59,12 +59,12 @@ DMS-057,M7,P1,L,TODO,Repos et progression des personnages,"DMS-054, DMS-055, DMS
 DMS-058,M7,P1,L,TODO,Intégration générale et validation,"DMS-052, DMS-053, DMS-054, DMS-055, DMS-056, DMS-057, DMS-059, DMS-060",Conception Character & Bestiary; SRD 5.2.1 FR
 DMS-059,M7,P1,L,TODO,Fiches complètes du bestiaire D&D 2024,"DMS-051, DMS-053, DMS-054, DMS-055",Conception Character & Bestiary; SRD 5.2.1 FR
 DMS-060,M7,P1,L,TODO,Compendium français SRD 5.2.1,"DMS-051, DMS-055, DMS-056, DMS-059",Conception Character & Bestiary; SRD 5.2.1 FR
-DMS-061,M8,P1,M,TODO,Séparer les notes privées du texte SRD,DMS-060,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-062,M8,P1,L,TODO,Fiabiliser l’import et la couverture du SRD français,DMS-060,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-063,M8,P1,L,TODO,Structurer les profils du bestiaire,DMS-062,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-064,M8,P1,L,TODO,Créer une fiche de lecture du bestiaire et un accès rapide en combat,"DMS-061, DMS-063",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-065,M8,P1,L,TODO,Structurer les sorts et leur ajout au grimoire,DMS-062,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-066,M8,P1,L,TODO,Structurer l’équipement et son ajout à l’inventaire,DMS-062,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-067,M8,P1,L,TODO,Relier classes et options de personnage aux entrées du SRD,"DMS-062, DMS-065",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-068,M8,P1,M,TODO,Ajouter les filtres par catégorie dans le compendium,"DMS-063, DMS-065, DMS-066, DMS-067",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
-DMS-069,M8,P1,M,TODO,Recetter le compendium enrichi et ses données historiques,"DMS-064, DMS-068",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-061,M8,P1,M,READY FOR REVIEW,Séparer les notes privées du texte SRD,DMS-060,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-062,M8,P1,L,READY FOR REVIEW,Fiabiliser l’import et la couverture du SRD français,DMS-060,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-063,M8,P1,L,READY FOR REVIEW,Structurer les profils du bestiaire,DMS-062,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-064,M8,P1,L,READY FOR REVIEW,Créer une fiche de lecture du bestiaire et un accès rapide en combat,"DMS-061, DMS-063",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-065,M8,P1,L,READY FOR REVIEW,Structurer les sorts et leur ajout au grimoire,DMS-062,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-066,M8,P1,L,READY FOR REVIEW,Structurer l’équipement et son ajout à l’inventaire,DMS-062,Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-067,M8,P1,L,READY FOR REVIEW,Relier classes et options de personnage aux entrées du SRD,"DMS-062, DMS-065",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-068,M8,P1,M,READY FOR REVIEW,Ajouter les filtres par catégorie dans le compendium,"DMS-063, DMS-065, DMS-066, DMS-067",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716
+DMS-069,M8,P1,M,READY FOR REVIEW,Recetter le compendium enrichi et ses données historiques,"DMS-064, DMS-068",Conception Character & Bestiary; Obsidian; SRD 5.2.1 FR; recette M716

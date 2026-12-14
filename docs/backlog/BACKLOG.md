@@ -161,6 +161,6 @@ La capture du Chef gobelin (variante) montre le texte SRD dans « Notes privées
 | [DMS-068](tickets/DMS-068.md) | Ajouter les filtres par catégorie dans le compendium | P1 | M | DMS-063, DMS-065, DMS-066, DMS-067 |
 | [DMS-069](tickets/DMS-069.md) | Recetter le compendium enrichi et ses données historiques | P1 | M | DMS-064, DMS-068 |
 
-Démarrer par DMS-061. DMS-062 peut avancer en parallèle. Une fois l’import fiabilisé, traiter le bestiaire, les sorts et l’équipement. DMS-064 devient alors accessible dès que le bestiaire est structuré. DMS-069 clôt le jalon avec la recette M716, dont une validation humaine sous Windows natif.
+DMS-061 à DMS-069 sont prêts pour revue. Les résultats techniques sont consignés dans les tickets. La validation humaine du jalon reprend au scénario M716 et aux cas M801–M816 du cahier de recette, dont Windows natif.
 
 Le périmètre couvre le contenu SRD français autorisé, ses variantes locales et ses liens vers les outils MJ. Les extensions commerciales, la diffusion des fiches privées et l’automatisation des règles sont hors périmètre.

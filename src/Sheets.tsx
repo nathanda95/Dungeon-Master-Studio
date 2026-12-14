@@ -1,3 +1,5 @@
+import { SheetSummary } from './SheetReader'
+import type { SheetProfile } from './dnd2024'
 import { DndSheet } from './DndSheet'
 import { Compendium } from './Compendium'
 import { useEffect, useState } from 'react'
@@ -22,6 +24,12 @@ export type Sheet = {
   hpMax: number | null
   speedM: number | null
   privateNotes: string
+  srdSource?: {
+    page: number
+    pageEnd?: number
+    text: string
+    statBlockReview?: string[]
+  } | null
   traits: string
   actions: string
 }
@@ -30,45 +38,6 @@ type Asset = { id: string; name: string; mimeType: string }
 export function nullableNumber(data: FormData, name: string) {
   const value = data.get(name)
   return typeof value === 'string' && value !== '' ? Number(value) : null
-}
-
-export function SheetSummary({ sheet }: { sheet: Partial<Sheet> }) {
-  return (
-    <dl className="sheet-summary">
-      <dt>CA</dt>
-      <dd>{sheet.armorClass ?? '—'}</dd>
-      <dt>PV</dt>
-      <dd>
-        {sheet.hpCurrent ?? '—'} / {sheet.hpMax ?? '—'}
-      </dd>
-      <dt>Vitesse</dt>
-      <dd>{sheet.speedM == null ? '—' : sheet.speedM + ' m'}</dd>
-      {sheet.level != null && (
-        <>
-          <dt>Niveau</dt>
-          <dd>{sheet.level}</dd>
-        </>
-      )}
-      {sheet.traits && (
-        <>
-          <dt>Traits</dt>
-          <dd>{sheet.traits}</dd>
-        </>
-      )}
-      {sheet.actions && (
-        <>
-          <dt>Actions</dt>
-          <dd>{sheet.actions}</dd>
-        </>
-      )}
-      {sheet.privateNotes && (
-        <>
-          <dt>Notes privées</dt>
-          <dd>{sheet.privateNotes}</dd>
-        </>
-      )}
-    </dl>
-  )
 }
 
 export function Sheets() {
@@ -82,6 +51,10 @@ export function Sheets() {
   const [portrait, setPortrait] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [reading, setReading] = useState<{
+    id: string
+    data: SheetProfile | null
+  }>()
   const sheet = list.find((item) => item.id === selected)
 
   useEffect(() => {
@@ -219,7 +192,14 @@ export function Sheets() {
           {portrait && (
             <img className="library-thumbnail" src={portrait} alt="" />
           )}
-          <SheetSummary sheet={sheet} />
+          <SheetSummary
+            sheet={sheet}
+            reading={
+              kind === 'creature' && reading?.id === sheet.id
+                ? reading.data
+                : null
+            }
+          />
         </details>
       )}
       {campaign && (
@@ -346,7 +326,7 @@ export function Sheets() {
                 defaultValue={sheet?.actions}
               />
             </label>
-            <label>
+            <label className="sheet-notes-field">
               Notes privées{' '}
               <textarea
                 name="notes"
@@ -390,6 +370,7 @@ export function Sheets() {
             kind={kind}
             sheet={sheet}
             list={list}
+            onProfileRead={setReading}
             refresh={async () =>
               setList(await command<Sheet[]>('sheets_list', { campaign, kind }))
             }
@@ -399,6 +380,7 @@ export function Sheets() {
         <details>
           <summary>Consulter le compendium SRD</summary>
           <Compendium
+            copyKind="creature"
             onCopy={
               kind === 'creature' &&
               campaigns.find((entry) => entry.id === campaign)?.rulesetName ===

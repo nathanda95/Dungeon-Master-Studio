@@ -710,7 +710,104 @@ button {
 
 .sheet-summary dd {
   margin: 0;
+}
+
+.sheet-reader {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.sheet-reading-block {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  min-width: 0;
+}
+
+.sheet-reading-block summary {
+  cursor: pointer;
+}
+
+.sheet-reading-block p {
+  max-width: 76ch;
+  margin: 6px 0 0;
+  line-height: 1.55;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sheet-reading-block small {
+  color: var(--text-secondary);
+}
+
+.creature-abilities {
+  width: min(100%, 28rem);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.creature-abilities caption {
+  padding-bottom: 6px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.creature-abilities th,
+.creature-abilities td {
+  border-bottom: 1px solid var(--border);
+  padding: 5px 4px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.creature-abilities th:first-child {
+  width: 40%;
+  text-align: left;
+}
+
+.creature-details {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.creature-details dt {
+  color: var(--text-secondary);
+}
+
+.creature-details dd {
+  margin: 0;
+}
+
+.creature-feature {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.compendium-links {
+  display: grid;
+  gap: 5px;
+  padding-inline-start: 1.25rem;
+}
+
+.compendium-links button {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sheet-notes-field {
+  flex: 1 0 100%;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sheet-notes-field textarea {
+  width: 100%;
+  min-height: 8rem;
+  resize: vertical;
 }
 
 .map-workspace > .map-renderer {

@@ -19,11 +19,13 @@ impl Kind {
         }
     }
 
-    pub fn columns(self) -> &'static str {
+    fn columns(self) -> &'static str {
         match self {
-            Self::Character => "id,name,portrait_asset_id,level,armor_class,hp_current,hp_max,speed_m,private_notes,
+            Self::Character => "id,name,portrait_asset_id,level,armor_class,hp_current,hp_max,speed_m,private_notes,NULL AS srd_payload,
                 coalesce(json_extract(sheet_json,'$.traits'),'') AS traits,coalesce(json_extract(sheet_json,'$.actions'),'') AS actions",
             Self::Creature => "id,name,portrait_asset_id,NULL AS level,armor_class,hp_max AS hp_current,hp_max,speed_m,private_notes,
+                (SELECT r.payload_json FROM rule_entries r WHERE r.id=creature_templates.source_entry_id
+                 AND r.kind='creature' AND r.source_reference LIKE 'SRD-FR-521:p.%') AS srd_payload,
                 coalesce(json_extract(statblock_json,'$.traits'),'') AS traits,coalesce(json_extract(statblock_json,'$.actions'),'') AS actions",
         }
     }
@@ -41,8 +43,59 @@ pub struct Sheet {
     hp_max: Option<i32>,
     speed_m: Option<f64>,
     private_notes: String,
+    #[serde(skip)]
+    srd_payload: Option<String>,
+    #[sqlx(skip)]
+    srd_source: Option<SrdSource>,
     traits: String,
     actions: String,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct SrdSource {
+    page: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    page_end: Option<u32>,
+    text: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    stat_block_review: Vec<String>,
+}
+
+impl SrdSource {
+    pub(crate) fn from_payload(payload: &str) -> Option<Self> {
+        serde_json::from_str(payload).ok()
+    }
+
+    pub(crate) fn separate_legacy_notes<'a>(&self, notes: &'a str) -> Option<&'a str> {
+        if self.text.is_empty() {
+            return None;
+        }
+        let marker = format!("Variante SRD 5.2.1 FR · p. {}\\n", self.page);
+        let suffix = notes.strip_prefix(&marker)?.strip_prefix(&self.text)?;
+        if suffix.is_empty() {
+            return Some(suffix);
+        }
+        suffix
+            .strip_prefix("\r\n")
+            .or_else(|| suffix.strip_prefix('\n'))
+    }
+}
+
+impl Sheet {
+    fn prepare_for_reading(&mut self) {
+        self.srd_source = self
+            .srd_payload
+            .take()
+            .and_then(|payload| SrdSource::from_payload(&payload));
+        if let Some(notes) = self
+            .srd_source
+            .as_ref()
+            .and_then(|source| source.separate_legacy_notes(&self.private_notes))
+        {
+            self.private_notes = notes.to_owned();
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -64,7 +117,7 @@ pub struct Draft {
 
 async fn get(db: &mut SqliteConnection, campaign: &str, kind: Kind, id: &str) -> Result<Sheet> {
     contracts::id(id)?;
-    Ok(sqlx::query_as(&format!(
+    let mut sheet: Sheet = sqlx::query_as(&format!(
         "SELECT {} FROM {} WHERE campaign_id=? AND id=? AND archived=0",
         kind.columns(),
         kind.table()
@@ -72,7 +125,9 @@ async fn get(db: &mut SqliteConnection, campaign: &str, kind: Kind, id: &str) ->
     .bind(campaign)
     .bind(id)
     .fetch_one(db)
-    .await?)
+    .await?;
+    sheet.prepare_for_reading();
+    Ok(sheet)
 }
 
 #[tauri::command]
@@ -84,14 +139,18 @@ pub async fn sheets_list(
 ) -> Result<Vec<Sheet>> {
     contracts::gm(&window)?;
     contracts::id(&campaign)?;
-    Ok(sqlx::query_as(&format!(
+    let mut sheets: Vec<Sheet> = sqlx::query_as(&format!(
         "SELECT {} FROM {} WHERE campaign_id=? AND archived=0 ORDER BY name COLLATE NOCASE,id",
         kind.columns(),
         kind.table()
     ))
     .bind(campaign)
     .fetch_all(&*pool)
-    .await?)
+    .await?;
+    for sheet in &mut sheets {
+        sheet.prepare_for_reading();
+    }
+    Ok(sheets)
 }
 
 async fn save(pool: &SqlitePool, campaign: &str, kind: Kind, draft: Draft) -> Result<String> {
@@ -340,6 +399,29 @@ pub async fn sheet_commit_health(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn legacy_srd_notes_require_exact_source_and_keep_personal_text() {
+        let source = SrdSource {
+            page: 316,
+            page_end: None,
+            stat_block_review: Vec::new(),
+            text: "Fée\nCA 17\nActions".into(),
+        };
+        let original = format!("Variante SRD 5.2.1 FR · p. 316\\n{}", source.text);
+        assert_eq!(source.separate_legacy_notes(&original), Some(""));
+        let personal = "Plan A\\nPlan B\nDeuxième ligne";
+        let annotated = format!("{original}\r\n{personal}");
+        assert_eq!(source.separate_legacy_notes(&annotated), Some(personal));
+        for ambiguous in [
+            format!("{original} sans séparation"),
+            original.replace("CA 17", "CA 19"),
+            original.replace("316", "317"),
+            format!("Préface personnelle\n{original}"),
+        ] {
+            assert_eq!(source.separate_legacy_notes(&ambiguous), None);
+        }
+    }
 
     #[test]
     fn sheet_copy_is_private_and_does_not_follow_template_changes() {

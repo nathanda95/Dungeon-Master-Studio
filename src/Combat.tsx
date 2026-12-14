@@ -6,7 +6,8 @@ import type { GmAudio } from './gm-audio'
 import { useAudioAssets, type Collection } from './AudioStudio'
 import { Encounters } from './Encounters'
 import { CombatEffects, type Effect } from './CombatEffects'
-import { SheetSummary, type Sheet, type SheetKind } from './Sheets'
+import type { Sheet, SheetKind } from './Sheets'
+import { SheetSummary } from './SheetReader'
 import { Jukebox } from './Jukebox'
 
 type Health = {
@@ -19,6 +20,8 @@ type Participant = Health & {
   id: string
   name: string
   initiative: number | null
+  armorClass: number | null
+  speedM: number | null
   canUndoHealth: boolean
   characterId: string | null
   isPublic: boolean
@@ -528,8 +531,22 @@ export function Combat({ audio }: { audio: GmAudio }) {
                     <details>
                       <summary>Consulter la fiche copiée</summary>
                       <SheetSummary
+                        reading={
+                          person.characterId
+                            ? null
+                            : person.sheetSnapshotJson.dnd2024
+                        }
+                        live={{
+                          initiative: person.initiative,
+                          temporaryHp: person.hpTemp,
+                        }}
                         sheet={{
                           ...person.sheetSnapshotJson,
+                          armorClass:
+                            person.armorClass ??
+                            person.sheetSnapshotJson.armorClass,
+                          speedM:
+                            person.speedM ?? person.sheetSnapshotJson.speedM,
                           hpCurrent: person.hpCurrent,
                           hpMax: person.hpMax,
                         }}
@@ -547,18 +564,20 @@ export function Combat({ audio }: { audio: GmAudio }) {
                               },
                             ]}
                           />
-                          <ul className="studio-list">
-                            {person.sheetSnapshotJson.dnd2024.profile.features.map(
-                              (feature, index) => (
-                                <li key={index}>
-                                  <details>
-                                    <summary>{feature.name}</summary>
-                                    <p>{feature.description}</p>
-                                  </details>
-                                </li>
-                              ),
-                            )}
-                          </ul>
+                          {person.characterId && (
+                            <ul className="studio-list">
+                              {person.sheetSnapshotJson.dnd2024.profile.features.map(
+                                (feature, index) => (
+                                  <li key={index}>
+                                    <details>
+                                      <summary>{feature.name}</summary>
+                                      <p>{feature.description}</p>
+                                    </details>
+                                  </li>
+                                ),
+                              )}
+                            </ul>
+                          )}
                           {person.sheetSnapshotJson.dnd2024.profile.slots?.map(
                             (slot) => (
                               <form
@@ -649,6 +668,18 @@ export function Combat({ audio }: { audio: GmAudio }) {
                           Reporter les PV sur la fiche PJ
                         </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          const details = event.currentTarget.closest('details')
+                          if (details) {
+                            details.open = false
+                            details.querySelector('summary')?.focus()
+                          }
+                        }}
+                      >
+                        Retour au combat
+                      </button>
                     </details>
                   )}
                   <CombatEffects

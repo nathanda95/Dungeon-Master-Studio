@@ -136,6 +136,7 @@ struct Creature {
     category: String,
     challenge: String,
     hp_formula: String,
+    movement_notes: String,
     experience: Option<u32>,
     tactics: String,
     treasure: String,
@@ -152,7 +153,7 @@ struct Vitality {
     exhaustion: Option<u8>,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Default, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Item {
     name: String,
@@ -163,6 +164,14 @@ struct Item {
     equipped: bool,
     attuned: bool,
     description: String,
+    source: Option<String>,
+    source_entry_id: Option<uuid::Uuid>,
+    rarity: Option<String>,
+    properties: Option<String>,
+    mastery: Option<String>,
+    attunement: Option<String>,
+    damage: Option<String>,
+    armor_class: Option<String>,
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -190,6 +199,11 @@ struct Spell {
     state: String,
     description: String,
     source: Option<String>,
+    source_entry_id: Option<uuid::Uuid>,
+    classes: Option<String>,
+    saving_throws: Option<String>,
+    effect_types: Option<String>,
+    scaling: Option<String>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -349,9 +363,28 @@ impl Profile {
         for item in &self.inventory {
             contracts::text(&item.name, 120, true)?;
             contracts::text(&item.category, 120, false)?;
-            contracts::text(&item.description, 4000, false)?;
+            let description_limit = if item.source_entry_id.is_some() {
+                12_000
+            } else {
+                4_000
+            };
+            contracts::text(&item.description, description_limit, false)?;
             if let Some(price) = &item.price {
                 contracts::text(price, 120, false)?;
+            }
+            for value in [
+                &item.source,
+                &item.rarity,
+                &item.properties,
+                &item.mastery,
+                &item.attunement,
+                &item.damage,
+                &item.armor_class,
+            ]
+            .into_iter()
+            .flatten()
+            {
+                contracts::text(value, 500, false)?;
             }
             if item.quantity == 0
                 || item
@@ -380,6 +413,15 @@ impl Profile {
             contracts::text(&spell.description, 12000, false)?;
             if let Some(source) = &spell.source {
                 contracts::text(source, 500, false)?;
+            }
+            for value in [&spell.classes, &spell.saving_throws, &spell.effect_types]
+                .into_iter()
+                .flatten()
+            {
+                contracts::text(value, 500, false)?;
+            }
+            if let Some(scaling) = &spell.scaling {
+                contracts::text(scaling, 4000, false)?;
             }
             if spell.level.is_some_and(|level| level > 9) {
                 return Err(Error::invalid("Niveau de sort invalide."));
@@ -554,6 +596,7 @@ impl Profile {
             equipped: false,
             attuned: false,
             description,
+            ..Item::default()
         });
         self.validate()
     }

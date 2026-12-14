@@ -28,14 +28,21 @@ pub struct Participant {
     id: String,
     name: String,
     initiative: Option<i32>,
+    armor_class: Option<i32>,
+    speed_m: Option<f64>,
     #[sqlx(flatten)]
     #[serde(flatten)]
     health: Health,
     can_undo_health: bool,
     character_id: Option<String>,
     is_public: bool,
-    #[serde(serialize_with = "serialize_snapshot")]
+    #[serde(skip)]
     sheet_snapshot_json: String,
+    #[sqlx(skip)]
+    #[serde(rename = "sheetSnapshotJson")]
+    snapshot_view: serde_json::Value,
+    #[serde(skip)]
+    legacy_srd_source: Option<String>,
     #[sqlx(skip)]
     conditions: Vec<combat_effects::Effect>,
     #[sqlx(skip)]
@@ -131,13 +138,34 @@ const FIGHTS: &str =
     JOIN sessions s ON s.id=c.session_id AND s.campaign_id=c.campaign_id WHERE s.status='running'";
 
 async fn participants(db: &mut SqliteConnection, id: &str, round: i32) -> Result<Vec<Participant>> {
-    let mut list: Vec<Participant> = sqlx::query_as("SELECT p.id,p.name,p.initiative,p.hp_current,p.hp_max,p.hp_temp,p.character_id,p.is_public,p.sheet_snapshot_json,
+    let mut list: Vec<Participant> = sqlx::query_as("SELECT p.id,p.name,p.initiative,p.armor_class,p.speed_m,p.hp_current,p.hp_max,p.hp_temp,p.character_id,p.is_public,p.sheet_snapshot_json,
+        (SELECT r.payload_json FROM creature_templates t JOIN rule_entries r ON r.id=t.source_entry_id
+         WHERE t.id=p.creature_id AND t.campaign_id=p.campaign_id
+         AND r.kind='creature' AND r.source_reference LIKE 'SRD-FR-521:p.%'
+         AND json_type(p.sheet_snapshot_json,'$.srdSource') IS NULL) AS legacy_srd_source,
         EXISTS(SELECT 1 FROM combat_history h WHERE h.participant_id=p.id AND h.combat_id=p.combat_id
          AND h.kind='health' AND NOT EXISTS(SELECT 1 FROM combat_history u WHERE u.combat_id=h.combat_id
          AND u.kind='healthUndo' AND json_extract(u.payload_json,'$.entry')=h.id)) AS can_undo_health
         FROM combat_participants p WHERE p.combat_id=? ORDER BY p.sort_order")
         .bind(id).fetch_all(&mut *db).await?;
     for person in &mut list {
+        let mut snapshot: serde_json::Value = serde_json::from_str(&person.sheet_snapshot_json)
+            .map_err(|_| Error::invalid("Fiche illisible."))?;
+        if let Some(source) = person
+            .legacy_srd_source
+            .take()
+            .and_then(|payload| crate::sheets::SrdSource::from_payload(&payload))
+        {
+            if let Some(notes) = snapshot["privateNotes"]
+                .as_str()
+                .and_then(|notes| source.separate_legacy_notes(notes))
+            {
+                snapshot["privateNotes"] = notes.into();
+                snapshot["srdSource"] = serde_json::to_value(source)
+                    .map_err(|_| Error::invalid("Source SRD illisible."))?;
+            }
+        }
+        person.snapshot_view = snapshot;
         (person.conditions, person.concentration) =
             combat_effects::list(db, &person.id, round).await?;
     }
@@ -566,6 +594,71 @@ pub async fn combat_action(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn legacy_combat_separates_verified_srd_text_without_updating_snapshot() {
+        tauri::async_runtime::block_on(async {
+            let folder = tempfile::tempdir().unwrap();
+            let pool = crate::database::open(&folder.path().join("combat-srd.sqlite"))
+                .await
+                .unwrap();
+            crate::compendium::seed(&pool).await.unwrap();
+            let (campaign, _) = crate::test_support::workspace(&pool).await;
+            let source: (String, i64, String) = sqlx::query_as(
+                "SELECT id,json_extract(payload_json,'$.page'),json_extract(payload_json,'$.text')
+                 FROM rule_entries WHERE name='Chef gobelin' AND kind='creature'",
+            )
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+            let template = Uuid::new_v4().to_string();
+            sqlx::query(
+                "INSERT INTO creature_templates(id,campaign_id,name,source_entry_id,created_at_ms,updated_at_ms)
+                 VALUES(?,?,'Chef gobelin (variante)',?,0,0)",
+            )
+            .bind(&template)
+            .bind(campaign)
+            .bind(source.0)
+            .execute(&pool)
+            .await
+            .unwrap();
+            let fight = create(&pool, "Patrouille").await.unwrap();
+            let mut connection = pool.acquire().await.unwrap();
+            let actor = crate::sheets::add_to_combat(
+                &mut connection,
+                &fight,
+                crate::sheets::Kind::Creature,
+                &template,
+                None,
+            )
+            .await
+            .unwrap();
+            let personal = "Plan A\\nPlan B";
+            let legacy = serde_json::json!({
+                "name": "Chef gobelin (variante)",
+                "privateNotes": format!("Variante SRD 5.2.1 FR · p. {}\\n{}\n{personal}", source.1, source.2),
+            })
+            .to_string();
+            sqlx::query("UPDATE combat_participants SET sheet_snapshot_json=? WHERE id=?")
+                .bind(&legacy)
+                .bind(&actor)
+                .execute(&mut *connection)
+                .await
+                .unwrap();
+            let rows = participants(&mut connection, &fight, 0).await.unwrap();
+            let view = serde_json::to_value(&rows[0]).unwrap();
+            assert_eq!(view["sheetSnapshotJson"]["privateNotes"], personal);
+            assert_eq!(view["sheetSnapshotJson"]["srdSource"]["page"], source.1);
+            let stored: String = sqlx::query_scalar(
+                "SELECT sheet_snapshot_json FROM combat_participants WHERE id=?",
+            )
+            .bind(actor)
+            .fetch_one(&mut *connection)
+            .await
+            .unwrap();
+            assert_eq!(stored, legacy);
+        });
+    }
 
     #[test]
     fn manual_order_rounds_and_targeted_health_survive_reopening() {

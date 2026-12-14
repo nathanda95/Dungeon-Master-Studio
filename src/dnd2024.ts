@@ -60,6 +60,7 @@ export type Dnd2024Profile = {
     category: string
     challenge: string
     hpFormula: string
+    movementNotes?: string
     experience: number | null
     tactics: string
     treasure: string
@@ -85,6 +86,14 @@ export type Dnd2024Profile = {
     equipped: boolean
     attuned: boolean
     description: string
+    source?: string | null
+    sourceEntryId?: string | null
+    rarity?: string | null
+    properties?: string | null
+    mastery?: string | null
+    attunement?: string | null
+    damage?: string | null
+    armorClass?: string | null
   }[]
   spells?: {
     name: string
@@ -99,6 +108,11 @@ export type Dnd2024Profile = {
     state: string
     description: string
     source: string | null
+    sourceEntryId?: string | null
+    classes?: string | null
+    savingThrows?: string | null
+    effectTypes?: string | null
+    scaling?: string | null
   }[]
   slots?: {
     kind: 'standard' | 'pact'

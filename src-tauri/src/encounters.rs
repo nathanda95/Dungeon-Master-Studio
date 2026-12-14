@@ -309,6 +309,126 @@ mod tests {
     use crate::{projection, test_support};
 
     #[test]
+    fn catalog_reimport_and_reopening_preserve_an_active_encounter_and_its_private_profile() {
+        tauri::async_runtime::block_on(async {
+            let folder = tempfile::tempdir().unwrap();
+            let path = folder.path().join("compendium-recette.sqlite");
+            let db = crate::database::open(&path).await.unwrap();
+            crate::compendium::seed(&db).await.unwrap();
+            let (campaign, session) = test_support::workspace(&db).await;
+            sqlx::query("UPDATE campaigns SET ruleset_id=? WHERE id=?")
+                .bind(crate::dnd2024::RULESET_ID)
+                .bind(&campaign)
+                .execute(&db)
+                .await
+                .unwrap();
+            let source: String = sqlx::query_scalar(
+                "SELECT id FROM rule_entries WHERE name='Chef gobelin' AND kind='creature'",
+            )
+            .fetch_one(&db)
+            .await
+            .unwrap();
+            let model = crate::compendium::copy_creature(&db, &campaign, &source)
+                .await
+                .unwrap();
+            let notes = "Secret de recette";
+            sqlx::query("UPDATE creature_templates SET private_notes=? WHERE id=?")
+                .bind(notes)
+                .bind(&model)
+                .execute(&db)
+                .await
+                .unwrap();
+            let encounter = save(
+                &db,
+                &campaign,
+                Draft {
+                    id: None,
+                    name: "Patrouille de recette".into(),
+                    private_notes: String::new(),
+                    audio_preset_id: None,
+                    members: vec![MemberDraft {
+                        id: None,
+                        name: "Chef gobelin".into(),
+                        character_id: None,
+                        creature_id: Some(model.clone()),
+                        token_asset_id: None,
+                        quantity: 3,
+                        x: None,
+                        y: None,
+                    }],
+                },
+            )
+            .await
+            .unwrap();
+            let combat = activate(&db, &encounter, None, false).await.unwrap();
+            let before: Vec<(String, Option<i32>, String, bool)> = sqlx::query_as(
+                "SELECT id,hp_current,sheet_snapshot_json,is_public
+                 FROM combat_participants WHERE combat_id=? ORDER BY sort_order",
+            )
+            .bind(&combat)
+            .fetch_all(&db)
+            .await
+            .unwrap();
+            assert_eq!(before.len(), 3);
+            assert!(before.iter().all(|actor| actor.1 == Some(21)
+                && !actor.3
+                && actor.2.contains(notes)
+                && actor.2.contains("Attaque redirigée")));
+            sqlx::query("UPDATE combat_participants SET hp_current=4,is_public=1 WHERE id=?")
+                .bind(&before[0].0)
+                .execute(&db)
+                .await
+                .unwrap();
+            sqlx::query("UPDATE combats SET status='running',active_participant_id=? WHERE id=?")
+                .bind(&before[0].0)
+                .bind(&combat)
+                .execute(&db)
+                .await
+                .unwrap();
+            sqlx::query("DELETE FROM app_settings WHERE key='srd.fr.5.2.1.index'")
+                .execute(&db)
+                .await
+                .unwrap();
+            db.close().await;
+
+            let db = crate::database::open(&path).await.unwrap();
+            crate::compendium::seed(&db).await.unwrap();
+            let persisted: (String, String) = sqlx::query_as(
+                "SELECT source_entry_id,private_notes FROM creature_templates WHERE id=?",
+            )
+            .bind(&model)
+            .fetch_one(&db)
+            .await
+            .unwrap();
+            assert_eq!(persisted, (source, notes.to_owned()));
+            let after: Vec<(String, Option<i32>, String, bool)> = sqlx::query_as(
+                "SELECT id,hp_current,sheet_snapshot_json,is_public
+                 FROM combat_participants WHERE combat_id=? ORDER BY sort_order",
+            )
+            .bind(&combat)
+            .fetch_all(&db)
+            .await
+            .unwrap();
+            let mut expected = before;
+            expected[0].1 = Some(4);
+            expected[0].3 = true;
+            assert_eq!(after, expected);
+            let options = serde_json::from_value(serde_json::json!({
+                "round": true, "active": true, "conditions": true,
+            }))
+            .unwrap();
+            let public = crate::combat::public_overlay(&db, &session, &combat, &options)
+                .await
+                .unwrap()
+                .unwrap();
+            assert_eq!(
+                serde_json::to_value(public).unwrap(),
+                serde_json::json!({"round":1,"actors":[{"name":"Chef gobelin 1","active":true,"conditions":[]}]})
+            );
+        });
+    }
+
+    #[test]
     fn three_distinct_members_and_reusable_encounters_protect_active_combat() {
         tauri::async_runtime::block_on(async {
             let folder = tempfile::tempdir().unwrap();

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { command, errorMessage } from './desktop'
 import {
   abilityLabels,
@@ -10,7 +10,7 @@ import {
 } from './dnd2024'
 import { DndRoll } from './DndRoll'
 import type { Sheet, SheetKind } from './Sheets'
-import { Compendium } from './Compendium'
+import { Compendium, sourcePages, type Entry } from './Compendium'
 
 type Row = Record<string, string | number | boolean | null | undefined>
 type Field = {
@@ -39,6 +39,7 @@ const creatureFields = textFields([
   ['category', 'Type et sous-type'],
   ['challenge', 'Facteur de puissance'],
   ['hpFormula', 'Formule des PV'],
+  ['movementNotes', 'Détails des déplacements'],
 ])
 const detailFields = [
   ['appearance', 'Apparence'],
@@ -113,6 +114,7 @@ const creature = {
   category: '',
   challenge: '',
   hpFormula: '',
+  movementNotes: '',
   experience: null,
   tactics: '',
   treasure: '',
@@ -239,12 +241,14 @@ export function DndSheet({
   sheet,
   list,
   refresh,
+  onProfileRead,
 }: {
   campaign: string
   kind: SheetKind
   sheet: Sheet
   list: Sheet[]
   refresh: () => Promise<void>
+  onProfileRead: (value: { id: string; data: SheetProfile | null }) => void
 }) {
   const [profile, setProfile] = useState<Dnd2024Profile>(empty)
   const [ready, setReady] = useState(false)
@@ -261,6 +265,8 @@ export function DndSheet({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [pendingItem, setPendingItem] = useState<Entry>()
+  const quantityInput = useRef<HTMLInputElement>(null)
   const [rest, setRest] = useState<{
     fingerprint: string
     changes: string[]
@@ -277,6 +283,9 @@ export function DndSheet({
   const [eligible, setEligible] = useState(false)
   const id = sheet.id
   useEffect(() => {
+    if (pendingItem && tab === 'Compendium') quantityInput.current?.focus()
+  }, [pendingItem, tab])
+  useEffect(() => {
     let current = true
     void command<SheetProfile | null>('sheet_profile', { campaign, kind, id })
       .then((data) => {
@@ -284,6 +293,7 @@ export function DndSheet({
           setProfile(data?.profile ?? empty)
           setDerived(data?.derived)
           setReady(true)
+          if (kind === 'creature') onProfileRead({ id, data })
         }
       })
       .catch((cause: unknown) => {
@@ -292,7 +302,7 @@ export function DndSheet({
     return () => {
       current = false
     }
-  }, [campaign, kind, id])
+  }, [campaign, kind, id, onProfileRead])
   useEffect(() => {
     if (tab !== 'Inventaire' || kind !== 'character') return
     let current = true
@@ -346,6 +356,7 @@ export function DndSheet({
       .then((data) => {
         setProfile(data.profile)
         setDerived(data.derived)
+        if (kind === 'creature') onProfileRead({ id, data })
         setNotice('Profil enregistré.')
       })
       .catch((cause: unknown) => setError(errorMessage(cause)))
@@ -749,9 +760,13 @@ export function DndSheet({
                 ['duration', 'Durée'],
                 ['state', 'Organisation'],
                 ['source', 'Source'],
+                ['classes', 'Classes référencées'],
+                ['savingThrows', 'Sauvegardes mentionnées'],
+                ['effectTypes', 'Effets repérés'],
               ]),
               field('concentration', 'Concentration', 'bool'),
               field('ritual', 'Rituel', 'bool'),
+              field('scaling', 'Mise à l’échelle', 'area'),
               field('description', 'Description', 'area'),
             ],
           )}
@@ -867,6 +882,13 @@ export function DndSheet({
               ...textFields([
                 ['name', 'Nom'],
                 ['category', 'Catégorie'],
+                ['source', 'Source'],
+                ['rarity', 'Rareté'],
+                ['properties', 'Propriétés'],
+                ['mastery', 'Maîtrise'],
+                ['attunement', 'Harmonisation requise'],
+                ['damage', 'Dégâts'],
+                ['armorClass', 'CA'],
               ]),
               field('quantity', 'Quantité', 'number'),
               field('weightKg', 'Poids unitaire (kg)', 'number'),
@@ -1018,38 +1040,116 @@ export function DndSheet({
         </form>
       )}
       {tab === 'Compendium' && (
-        <Compendium
-          onCopy={(entry) => {
-            if (entry.kind === 'spell')
-              set('spells', [
-                ...(profile.spells ?? []),
-                {
-                  name: entry.name,
-                  level: entry.level,
-                  school: entry.school ?? '',
-                  castingTime: entry.castingTime ?? '',
-                  range: entry.range ?? '',
-                  components: entry.components ?? '',
-                  duration: entry.duration ?? '',
-                  concentration: entry.concentration ?? false,
-                  ritual: entry.ritual ?? false,
-                  state: '',
-                  description: entry.text.slice(0, 12000),
-                  source: 'SRD 5.2.1 FR, p. ' + entry.page,
-                },
-              ])
-            else
-              set('features', [
-                ...profile.features,
-                {
-                  name: entry.name,
-                  description: entry.text.slice(0, 4000),
-                  resource: null,
-                },
-              ])
-            setNotice('Copie ajoutée au brouillon.')
-          }}
-        />
+        <>
+          {pendingItem?.equipmentReading && (
+            <form
+              className="combat-actions"
+              key={pendingItem.id}
+              onSubmit={(event) => {
+                event.preventDefault()
+                const data = new FormData(event.currentTarget)
+                const quantity = Number(data.get('quantity'))
+                const item = pendingItem.equipmentReading
+                if (
+                  !item ||
+                  !Number.isInteger(quantity) ||
+                  quantity < 1 ||
+                  quantity > 4_294_967_295
+                )
+                  return
+                set('inventory', [
+                  ...(profile.inventory ?? []),
+                  {
+                    ...item,
+                    name: pendingItem.name,
+                    quantity,
+                    equipped: false,
+                    attuned: false,
+                    description: pendingItem.text,
+                    source: 'SRD 5.2.1 FR · ' + sourcePages(pendingItem),
+                    sourceEntryId: pendingItem.id,
+                  },
+                ])
+                setPendingItem(undefined)
+                setTab('Inventaire')
+                setNotice('Objet ajouté au brouillon de l’inventaire.')
+              }}
+            >
+              <strong>
+                {pendingItem.name} → {sheet.name}
+              </strong>
+              <label>
+                Quantité{' '}
+                <input
+                  ref={quantityInput}
+                  name="quantity"
+                  type="number"
+                  min={1}
+                  max={4294967295}
+                  step={1}
+                  required
+                />
+              </label>
+              <button type="submit">Confirmer l’ajout</button>
+              <button type="button" onClick={() => setPendingItem(undefined)}>
+                Annuler l’ajout
+              </button>
+            </form>
+          )}
+          <Compendium
+            onCopy={(entry) => {
+              if (entry.equipmentReading) {
+                setPendingItem(entry)
+                return
+              }
+              if (entry.kind === 'spell') {
+                if (
+                  !window.confirm(
+                    'Ajouter « ' +
+                      entry.name +
+                      ' » au brouillon du grimoire de ' +
+                      sheet.name +
+                      ' ?',
+                  )
+                )
+                  return
+                set('spells', [
+                  ...(profile.spells ?? []),
+                  {
+                    name: entry.name,
+                    level: entry.level,
+                    school: entry.school ?? '',
+                    castingTime: entry.castingTime ?? '',
+                    range: entry.range ?? '',
+                    components: entry.components ?? '',
+                    duration: entry.duration ?? '',
+                    concentration: entry.concentration ?? false,
+                    ritual: entry.ritual ?? false,
+                    state: '',
+                    description: entry.spellReading?.description ?? entry.text,
+                    source: 'SRD 5.2.1 FR · ' + sourcePages(entry),
+                    sourceEntryId: entry.id,
+                    classes: entry.spellReading?.classes.join(', '),
+                    savingThrows: entry.spellReading?.savingThrows.join(', '),
+                    effectTypes: entry.spellReading?.effectTypes.join(', '),
+                    scaling: entry.spellReading?.scaling,
+                  },
+                ])
+                setTab('Grimoire')
+              } else {
+                set('features', [
+                  ...profile.features,
+                  {
+                    name: entry.name,
+                    description: entry.text.slice(0, 4000),
+                    resource: null,
+                  },
+                ])
+              }
+              setNotice('Copie ajoutée au brouillon.')
+            }}
+          />
+        </>
       )}
       <button type="button" disabled={busy || !ready} onClick={save}>
         Enregistrer le profil 2024
